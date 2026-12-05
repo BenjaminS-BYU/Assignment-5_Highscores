@@ -80,7 +80,7 @@ void Player::popShip() {
 
 
 void Player::quick() {
-	loadShips(); // load and ask if the user wants to start a new game or load from previous attempt
+	loadShipsRandom(); // load and ask if the user wants to start a new game or load from previous attempt
 	std::string saveGameOrNot = "";
 	bool validInput = false;
 	do{
@@ -430,6 +430,11 @@ size_t Player::getPlayerShipsSize() const {
 
 void Player::increaseHits() {
 	hits++;
+	return;
+}
+
+void Player::placeShipsRandom() {
+
 	return;
 }
 

@@ -4,7 +4,7 @@
 #include <vector> 
 
 /**
- * 
+ * @brief Player will keep track of a lot of info like shots taken, name and others
  */
 class Player {
 private:
@@ -102,8 +102,6 @@ public:
 	* @return the number
 	*/
 	int getNumOfShipsFloating() const;
-
-
 
 
 
@@ -260,5 +258,5 @@ public:
 	 */
 	void increaseHits();
 	
-
+	void placeShipsRandom();
 	};
