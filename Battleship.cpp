@@ -1,0 +1,110 @@
+#include "Battleship.h" // Includes Player(Vector, Board.h(Includes String, Fstream and Ship.h))
+#include <iostream> 
+#include <format>
+#include <fstream> // for files
+
+void Battleship::runGame() {
+	player1.quick(); // set up the player's board from the file
+	clearScreen(); // Moves the console log up so the screen looks nice
+	emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
+	while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
+		emptyBoard.drawBoard(); // show the empty board for shooting
+		player1.turn(); // have the player shoot
+		// set that shot on the board
+		emptyBoard.setHit(player1.getShotRow(), player1.getShotCol(), player1.getIsHit());
+	}
+	endState(); // show the end state of the game
+	return;
+}
+
+void Battleship::endState() {
+	clearScreen();
+	emptyBoard.drawBoard();
+	if (player1.getPlayerShipsSize() == 0) {
+		std::cout << "\nYou have Sunk all the ships!\n";
+	}
+	else {
+		// I assert this wont happen because there isn't a way to get out of shooting till ships are gone
+		player1.getAllShips(); // show how many ships are left
+	}
+	if (player1.saveShotsAsk()) { // ask if the user wants to save the shots taken
+		player1.saveShots();
+	}
+	saveBoard(); // after eveything, save the board that was used to show shots
+	return;
+}
+
+
+bool Battleship::getRunning() const {
+	return running;
+}
+
+void Battleship::setRunning(bool s) {
+	running = s;
+	return;
+}
+
+
+void Battleship::clearScreen() {
+	/**
+	* \x1B (Escape Character). Tells the terminal that the characters immediately following it are a control command rather than standard text to print.
+	* [2J (Erase Display). Clears the entire visible screen.
+	* [H (Cursor Home). Moves the cursor back to row 1, column 1 (the top-left corner) so your next output starts at the top
+	* Cons: requires terminal that supports ANSI; older Windows console (pre-10) may not support it by default.
+	*/
+	std::cout << "\x1B[2J\x1B[H";
+	return;
+}
+
+
+void Battleship::loadBoard() {
+	std::ifstream loadFile("shotsBoard.txt");
+	if (loadFile.fail()) {
+		std::cout << "\nInput file could not open\n";
+		return;
+	}
+	while (!loadFile.eof()) { /// while it isn't the end of the file
+		for (int i = 0; i < emptyBoard.getBoardSize(); i++) { /// iterate over its rows
+			for (int j = 0; j < emptyBoard.getBoardSize(); j++) { /// Its columns
+				std::string line, addElement; /// make line and addElement strings
+				getline(loadFile, line); /// iterate over line's chars
+				for (char c : line) {
+					addElement += c;
+					if (addElement.size() == 3) {
+						emptyBoard.board[i][j] = addElement; /// add the three values to the grid ex. " 1 " with spaces as two elements 
+						j++; /// move to the next column
+						addElement = ""; /// empty out the element
+						continue;
+					}
+				}
+			}
+		}
+
+	}
+	loadFile.close();
+}
+void Battleship::saveBoard() {
+	std::ofstream saveFile("shotsBoard.txt");
+	int size = emptyBoard.getBoardSize();
+	bool fileNameGood = false;
+	if (saveFile.fail()) { /// if we couldn't open, just return
+		std::cout << "Can't open file";
+		return;
+	}
+	std::string addElement = "";
+	for (int i = 0; i < size; i++) { /// rows
+		for (int j = 0; j < size; j++) { /// columns 
+			for (char c : emptyBoard.board[i][j]) {
+				addElement += c;
+				if (addElement.size() == 3) {
+					saveFile << addElement;
+					addElement = ""; /// empty out the element
+					continue;
+				}
+			}
+		}
+		saveFile << std::endl;
+	}
+	saveFile.close();
+	return;
+}
