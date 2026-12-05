@@ -1,9 +1,11 @@
 #pragma once
 #include <string>
+#include "Ship.h"
 class Board {
 private:
 	
 	int size = 11, boardCol = 0, boardRow = 0;
+	int shipsPlaced = 0;
 	bool digitHere = false;
 	bool shipOutOfBounds = false;
 	std::string boardChar = "";
@@ -45,6 +47,16 @@ public:
 	 */
 	int getBoardSize() const;
 
+	/**
+	 * @brief get digitHere member
+	 */
+	bool getDigitHere() const;
+
+	/**
+	 * @brief get shipOutOfBounds member
+	 */
+	bool getShipOOB() const;
+
 
 
 	// Mutators
@@ -73,6 +85,18 @@ public:
 	 */
 	void setHit(int row, int col, bool hitStatus);
 
+	/**
+	 * @brief make digitHere true or false
+	 * @param dH the bool to set digitHere to
+	 */
+	void setDigitHere(bool dH);
+
+	/**
+	 * @brief set shipOutOfBounds true or false
+	 * @param shipOOB The bool to set shipOutOfBounds to 
+	 */
+	void setShipOOB(bool shipOOB);
+
 
 
 
@@ -86,5 +110,34 @@ public:
 	 * @brief Cout the board made
 	 */
 	const void drawBoard() const;
+
+	/**
+	 * @brief Check to see if the info given can place a ship
+	 * @return 
+	 */
+	bool canPlace(Ship& curShip);
+
+	/**
+	 * @brief Checks the current spot to see if a ship is there
+	 */
+	bool isSpotGood(int boardRow, int boardCol);
+
+	/**
+	 * @brief sets the ship in a horizontal alignment 
+	 * @param Ship& the current ship being placed
+	 */
+	void horizontalAlignment(Ship& curShip);
+	/**
+	 * @brief sets the ship in a vertical alignment
+	 * @param Ship& the current ship being placed
+	 */
+	void verticalAlignment(Ship& curShip);
+
+	/**
+	 * @brief Make the board row and column 0
+	 */
+	void zeroBoardRC();
+
+	void increaseBoardCol();
 
 };

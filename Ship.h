@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <random>
 /**
 * @class Ship
 * @brief A class for the ships you will place
@@ -16,6 +17,8 @@ private:
 	int colNum = 0, rowNum = 0; // its starting row and col
 	int amountOfHits = 0, pieceNum = 0; // save it's hits, and the number it is set down with 
 	bool isSunk = false; // keep track if the ship is sunk or not
+	int alignNum = 0;
+	int shipPieceCounter = 0, endRowSpot = 0;
 
 public:
 	/**
@@ -66,6 +69,10 @@ public:
 	 */
 	bool getIsSunk() const;
 
+	int getAlignNum() const;
+	int getShipPieceCounter() const;
+	int getEndRowSpot() const;
+
 
 
 
@@ -89,10 +96,15 @@ public:
 	 */
 	void setIsSunk(bool sunkOrNah);
 
+	void setAlignNum(int aN);
+	void setEndRowSpot(int endSpot);
+
+	
 
 
 
 
+	void setRandomPlacement();
 	/**
 	 * @brief a quick iterator for the ships row
 	 */
@@ -104,5 +116,9 @@ public:
 	  */
 	void increaseHits();
 
+	int randNum(int amount);
+
+	void increaseShipRowEnd();
+	void increaseShipPieceCounter();
 	
 };

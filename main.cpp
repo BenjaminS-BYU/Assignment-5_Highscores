@@ -31,6 +31,10 @@
 #include "Battleship.h" // Includes: "Player.h" which includes ("Board.h"(Includes string), "Ship.h"(Includes string), and <vector>)
 #include "functions.h" // No includes 
 int main() {
+	Player p("Player");
+	p.makeBoard();
+	p.placeShipsRandom();
+	p.displayBoard();
 	return 0;
 }
 /************************************************************** End of main.cpp *************************************************************/

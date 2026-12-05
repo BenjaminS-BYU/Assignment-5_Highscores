@@ -3,6 +3,7 @@
 #include "Ship.h" // Includes string
 #include <vector> 
 
+
 /**
  * @brief Player will keep track of a lot of info like shots taken, name and others
  */
@@ -13,7 +14,7 @@ private:
 	std::string currentCoor = ""; // The coordinate of the hit 
 
 	//Ints
-	int numOfShipsFloating = 5; // How many ships the player start with 
+	int numOfShipsFloating = 0; // How many ships the player start
 	int shipsPlaced = 0; // how many ships are placed 
 	int shotRow = 0; // the row of the shot
 	int shotCol = 0; // the column of the shot
@@ -258,5 +259,13 @@ public:
 	 */
 	void increaseHits();
 	
+	/**
+	 * @brief Have a random generator place numbers into certain functions to place ships on the player's board
+	 */
 	void placeShipsRandom();
+
+	/**
+	 * @brief Increase the numOfShipsFloating member
+	 */
+	void increaseShipsFloating();
 	};
