@@ -113,9 +113,6 @@ bool Board::canPlace(Ship& curShip) {
 			}
 			else if (curShip.getAlignNum() == 2) { /// Set the ships here
 				verticalAlignment(curShip);
-				if (getDigitHere()) {
-					return false;
-				}
 			}
 			if (getShipOOB() || getDigitHere()) { /// If the ship reached out of the bounds of the board's size 
 				return false; /// The board ship wasn't placed
@@ -142,7 +139,11 @@ bool Board::isSpotGood(int boardRow, int boardCol) {
 void Board::horizontalAlignment(Ship& curShip) {
 	if (getBoardRow() == curShip.getRowNum() && getBoardCol() == curShip.getColNum()) { /// once the ship's row and col line up with the current board place
 		/// make the current spot equal the boardCol[][here] so we can check first
-		if (getBoardCol() < size) { /// as long as the boardCol doesn't go out of bounds
+		if (getBoardCol() > size) { /// as long as the boardCol doesn't go out of bounds
+			setShipOOB(true);
+			return;
+		}
+		else { /// boardCol is too big
 			int currentColSpot = getBoardCol();
 			while (curShip.getShipPieceCounter() != curShip.getShipSize()) { /// iterate over the current row to check first
 				if (currentColSpot >= size) {
@@ -171,10 +172,6 @@ void Board::horizontalAlignment(Ship& curShip) {
 				return;
 			}
 		}
-		else { /// boardCol is too big
-			setShipOOB(true);
-			return;
-		}
 	}
 	else { /// If the board element isn't for the ship, copy whatever is already there
 		board[getBoardRow()][getBoardCol() + 1] = board[getBoardRow()][getBoardCol() + 1];
@@ -184,20 +181,18 @@ void Board::horizontalAlignment(Ship& curShip) {
 
 void Board::verticalAlignment(Ship& curShip) {
 	if (getBoardRow() == curShip.getRowNum() && getBoardCol() == curShip.getColNum()) { /// Check if they are the same spot as the current board spot 
-		if (getBoardRow() < size) { /// as long as we are not out of bounds of the board
+		if (getBoardRow() > size) { /// as long as we are not out of bounds of the board
+			setShipOOB(true);
+			return;
+		}
+		else { /// we have gone past the boardRow 
 			if (curShip.getShipPieceCounter() < curShip.getShipSize()) { /// and we haven't check all ship pieces 
 				curShip.setEndRowSpot(getBoardRow()); /// make a variable to show the end of the ships spot
 				for (int checkCol = 0; checkCol < curShip.getShipSize(); checkCol++) { /// as long as we are checking the column in the row up to the ship's length
-					if (curShip.getEndRowSpot() >= size) {
-						setShipOOB(true);
-						return;
-					}
-					else {
-						/// Iterate over the row in the same column
-						isSpotGood(curShip.getEndRowSpot(), getBoardCol());
-						curShip.increaseShipRowEnd(); /// up the row end up to the length of the ship
-						curShip.increaseShipPieceCounter();
-					}
+					/// Iterate over the row in the same column
+					isSpotGood(curShip.getEndRowSpot(), getBoardCol());
+					curShip.increaseShipRowEnd(); /// up the row end up to the length of the ship
+					curShip.increaseShipPieceCounter();
 				}
 			}
 			if (getDigitHere()) { /// once done, check if there is a digit in any spot
@@ -210,9 +205,6 @@ void Board::verticalAlignment(Ship& curShip) {
 					curShip.nextRow();
 				}/// once done, the shipRow doesnt increase so we don't place anymore 
 			}
-		}
-		else { /// we have gone past the boardRow 
-			setShipOOB(true);
 		}
 	}
 	else { /// If the board element isn't for the ship, copy whatever is already there

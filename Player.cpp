@@ -80,7 +80,7 @@ void Player::popShip() {
 
 
 void Player::quick() {
-	placeShipsRandom(); // load and ask if the user wants to start a new game or load from previous attempt
+	placeShipsRandom(); 
 	displayBoard();
 	std::string saveGameOrNot = "";
 	bool validInput = false;
@@ -435,17 +435,15 @@ void Player::increaseHits() {
 }
 
 void Player::placeShipsRandom() {
-	while (getNumOfShipsFloating() < 5) {
-		bool canPlace = false; // to keep checking the coordinates 
-		for (Ship ship : playerShips) {
-			do {
-				ship.setRandomPlacement();
-				canPlace = board.canPlace(ship);
-				if (canPlace) {
-					increaseShipsFloating();
-				}
-			} while (!canPlace);
-		}
+	bool canPlace = false; // to keep checking the coordinates 
+	for (Ship ship : playerShips) {
+		do {
+			ship.setRandomPlacement();
+			canPlace = board.canPlace(ship);
+			if (canPlace) {
+				increaseShipsFloating();
+			}
+		} while (!canPlace);
 	}
 return;
 }
@@ -467,5 +465,3 @@ void Player::increaseMisses() {
 int Player::getMisses() const {
 	return misses;
 }
-
-
