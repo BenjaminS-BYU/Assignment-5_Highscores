@@ -16,9 +16,10 @@ private:
 	std::string name = ""; // ship name
 	int colNum = 0, rowNum = 0; // its starting row and col
 	int amountOfHits = 0, pieceNum = 0; // save it's hits, and the number it is set down with 
-	bool isSunk = false; // keep track if the ship is sunk or not
+	bool isSunk = false, isFloating = false; // keep track if the ship is sunk or not
 	int alignNum = 0;
 	int shipPieceCounter = 0, endRowSpot = 0;
+	bool rowIsChecked = false, colIsChecked = false;
 
 public:
 	/**
@@ -72,6 +73,9 @@ public:
 	int getAlignNum() const;
 	int getShipPieceCounter() const;
 	int getEndRowSpot() const;
+	bool getRowIsChecked() const;
+	bool getColIsChecked() const;
+	bool getIsFloating() const;
 
 
 
@@ -98,6 +102,10 @@ public:
 
 	void setAlignNum(int aN);
 	void setEndRowSpot(int endSpot);
+	void setRowIsChecked(bool set);
+	void setColIsChecked(bool set);
+	void setShipPieceCounter(int set);
+	void setIsFloating(bool set);
 
 	
 
@@ -109,6 +117,7 @@ public:
 	 * @brief a quick iterator for the ships row
 	 */
 	void nextRow();
+	void nextCol();
 
 
 	 /**

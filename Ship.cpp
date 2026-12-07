@@ -45,6 +45,18 @@ void Ship::setIsSunk(bool sunkOrNah) {
 	 return endRowSpot;
  }
 
+ bool Ship::getRowIsChecked() const {
+	 return rowIsChecked;
+ }
+
+ bool Ship::getColIsChecked() const {
+	 return colIsChecked;
+ }
+
+ bool Ship::getIsFloating() const {
+	 return isFloating;
+ }
+
 
 void Ship::increaseHits() {
 	amountOfHits++;
@@ -52,6 +64,11 @@ void Ship::increaseHits() {
 }
 void Ship::nextRow() {
 	rowNum++;
+	return;
+}
+
+void Ship::nextCol() {
+	colNum++;
 	return;
 }
 
@@ -71,6 +88,26 @@ void Ship::setAlignNum(int aN) {
 }
 void Ship::setEndRowSpot(int endSpot) {
 	endRowSpot = endSpot;
+	return;
+}
+
+void Ship::setRowIsChecked(bool set) {
+	rowIsChecked = set;
+	return;
+}
+
+void Ship::setColIsChecked(bool set) {
+	colIsChecked = set;
+	return;
+}
+
+void Ship::setShipPieceCounter(int set) {
+	shipPieceCounter = set;
+	return;
+}
+
+void Ship::setIsFloating(bool set) {
+	isFloating = set;
 	return;
 }
 

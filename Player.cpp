@@ -438,6 +438,9 @@ void Player::placeShipsRandom() {
 	bool canPlace = false; // to keep checking the coordinates 
 	for (Ship ship : playerShips) {
 		do {
+			ship.setRowIsChecked(false);
+			ship.setColIsChecked(false);
+			ship.setShipPieceCounter(0);
 			ship.setRandomPlacement();
 			canPlace = board.canPlace(ship);
 			if (canPlace) {

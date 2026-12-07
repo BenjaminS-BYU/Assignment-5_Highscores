@@ -11,8 +11,8 @@
  * @details The final assignment for CIT1154 C01. This assignment will deal with pulling data from a save file and 
  * playing a game of battleship with a simple AI to place ships.
  * 
- * @lastupdate: 2026-12-05
- * @duedate:    ?
+ * @lastupdate: 2026-12-07
+ * @duedate:    2026-12-11
  *
  * 
  * TODO:

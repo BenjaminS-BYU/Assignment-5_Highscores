@@ -91,31 +91,37 @@ void Board::setHit(int row, int col, bool hitStatus) {
 
 
 bool Board::canPlace(Ship& curShip) {
-	zeroBoardRC();
 	/// make the grid with ships
-	std::string alpha[11] = { "   ", " A ", " B ", " C ", " D ", " E ", " F ", " G ", " H ", " I ", " J " }; /// initalize the row of letters with spaces and an empty space for the top left corrner
+	zeroBoardRC();
 	setShipOOB(false); /// ships isn't out of bounds yet
+	setDigitHere(false); /// initialize the digit here to false because we haven't seen a digit yet while setting the ships down, do this here so each row can be checked anew
 	for (int bRow = 0; bRow < size; bRow++) { /// iterate over the rows
 		setBoardRow(bRow);
 		board[bRow][0] = alpha[bRow]; /// make the first column char be what is in string alpha
 		for (int bCol = 0; bCol < size; bCol++) { /// iterate over the columns
 			setBoardCol(bCol);
-			setDigitHere(false); /// initialize the digit here to false because we haven't seen a digit yet while setting the ships down, do this here so each row can be checked anew
 			if (bRow == 0) { // if the current row is 0, make it numbers 1-10 for the top row
 				board[bRow][bCol + 1] = std::format(" {} ", bCol + 1); /// Make row one start at 1 and don't print over the first row of letters
 			}
-			else if (curShip.getAlignNum() == 1) {
-				horizontalAlignment(curShip); /// Set the ships here
-				if (getDigitHere()) { /// if there is a digit
-					return false; /// get out of here with the board not being made
+			else if (curShip.getShipPieceCounter() < curShip.getShipSize()) { // check if we've already placed the ship down
+				if (getBoardRow() == curShip.getRowNum() && getBoardCol() == curShip.getColNum()) {
+					if (curShip.getAlignNum() == 1 && (curShip.getColNum() + curShip.getShipSize()) < size) {
+						horizontalAlignment(curShip); /// Set the ships here
+					}
+					else if (curShip.getAlignNum() == 2 && (curShip.getRowNum() + curShip.getShipSize()) < size) { /// Set the ships here
+						verticalAlignment(curShip);
+					}
+					else {
+						setShipOOB(true);
+					}
 				}
-				bCol = getBoardCol();
+				if (getShipOOB() || getDigitHere()) { /// If the ship reached out of the bounds of the board's size 
+					return false; /// The board ship wasn't placed
+				}
 			}
-			else if (curShip.getAlignNum() == 2) { /// Set the ships here
-				verticalAlignment(curShip);
-			}
-			if (getShipOOB() || getDigitHere()) { /// If the ship reached out of the bounds of the board's size 
-				return false; /// The board ship wasn't placed
+			else {
+				curShip.setIsFloating(true);
+				board[getBoardRow()][getBoardCol() + 1] = board[getBoardRow()][getBoardCol() + 1];
 			}
 		}
 	}
@@ -126,92 +132,69 @@ bool Board::isSpotGood(int boardRow, int boardCol) {
 	for (char c : board[boardRow][boardCol]) { /// For the string that shows up, iterate over its chars
 		if (isdigit(static_cast<unsigned char>(c))) { /// if the char is a positive digit
 			setDigitHere(true);
-			return true;
+			return false;
 		} /// else if its just a space in ' * ' then continue
-		else if (isspace(static_cast<unsigned char>(c))) {
+		else {
 			continue;
 		}
 	}
-	return false;
+	return true;
 }
+
 
 
 void Board::horizontalAlignment(Ship& curShip) {
-	if (getBoardRow() == curShip.getRowNum() && getBoardCol() == curShip.getColNum()) { /// once the ship's row and col line up with the current board place
-		/// make the current spot equal the boardCol[][here] so we can check first
-		if (getBoardCol() > size) { /// as long as the boardCol doesn't go out of bounds
-			setShipOOB(true);
-			return;
-		}
-		else { /// boardCol is too big
-			int currentColSpot = getBoardCol();
-			while (curShip.getShipPieceCounter() != curShip.getShipSize()) { /// iterate over the current row to check first
-				if (currentColSpot >= size) {
-					setShipOOB(true);
-					return;
-				}
-				/// Call the checkShipSpot function to make sure the spot is good while iterating over the column in the same row
-				isSpotGood(getBoardCol(), currentColSpot);
-				if (getDigitHere()) { /// if a digit is there, leave the function
-					return;
-				}
-				currentColSpot++;
-				curShip.increaseShipPieceCounter();
-			} /// end of while loop
-			if (!getDigitHere()) { /// once done checking, see if there was a digit
-				for (int i = 0; i < curShip.getShipSize(); i++) {
-					/// if not, set the ship piece 
-					board[getBoardRow()][getBoardCol()] = std::format(" {} ", curShip.getPieceNum());
-					increaseBoardCol();
-				}
-				setBoardCol(currentColSpot);
-				return;
+	//Check the columns in the row that the ship is going to be placed first
+	if (!curShip.getRowIsChecked()) {
+		int curCol = getBoardCol();
+		//for the row just use a for loop up to the size of the current ship and keep jumping to the next column to check, once done, 
+		// Set rowIsChecked to true and keep going as is
+		for (int i = 0; i < curShip.getShipSize(); i++) {
+			if (isSpotGood(getBoardRow(), curCol)) {
+				curCol++;
 			}
-			else { /// else there is a digit, and return
-				boardCol = getBoardCol();
+			else {
 				return;
 			}
 		}
+		curShip.setRowIsChecked(true);
 	}
-	else { /// If the board element isn't for the ship, copy whatever is already there
-		board[getBoardRow()][getBoardCol() + 1] = board[getBoardRow()][getBoardCol() + 1];
+	//Start placing down ships 
+	if (!getDigitHere()) {
+		board[getBoardRow()][getBoardCol()] = std::format(" {} ", curShip.getPieceNum());
+		//std::cout << board[getBoardRow()][getBoardCol()];
+		curShip.nextCol();
+		curShip.increaseShipPieceCounter();
 	}
-	return; /// Safety return
+	return;
 }
+
+
+
 
 void Board::verticalAlignment(Ship& curShip) {
-	if (getBoardRow() == curShip.getRowNum() && getBoardCol() == curShip.getColNum()) { /// Check if they are the same spot as the current board spot 
-		if (getBoardRow() > size) { /// as long as we are not out of bounds of the board
-			setShipOOB(true);
-			return;
-		}
-		else { /// we have gone past the boardRow 
-			if (curShip.getShipPieceCounter() < curShip.getShipSize()) { /// and we haven't check all ship pieces 
-				curShip.setEndRowSpot(getBoardRow()); /// make a variable to show the end of the ships spot
-				for (int checkCol = 0; checkCol < curShip.getShipSize(); checkCol++) { /// as long as we are checking the column in the row up to the ship's length
-					/// Iterate over the row in the same column
-					isSpotGood(curShip.getEndRowSpot(), getBoardCol());
-					curShip.increaseShipRowEnd(); /// up the row end up to the length of the ship
-					curShip.increaseShipPieceCounter();
-				}
+	// Check if the column the ship is being placed in has been checked already
+	if (!curShip.getColIsChecked()) {
+		// if we haven't checked the column
+		int curRow = getBoardRow(); // set the column to the row we are in and keep going down from this row 
+		for (int i = 0; i < curShip.getShipSize(); i++) {
+			if (isSpotGood(curRow, getBoardCol())) {
+				curRow++; // as each spot is good to place, keep checking
 			}
-			if (getDigitHere()) { /// once done, check if there is a digit in any spot
-				return; /// Get out if so
-			}
-			else { /// else no digit, good to go
-				board[getBoardRow()][getBoardCol()] = std::format(" {} ", curShip.getPieceNum());  /// place the ship
-				/// have the starting spot of the ship increase up until the final spot minus 1 to make it the ship size
-				if (curShip.getRowNum() < (curShip.getEndRowSpot() - 1)) {
-					curShip.nextRow();
-				}/// once done, the shipRow doesnt increase so we don't place anymore 
+			else { // Else there is a digit, so return
+				return;
 			}
 		}
+		curShip.setColIsChecked(true); // once done, check off that we have done this
 	}
-	else { /// If the board element isn't for the ship, copy whatever is already there
-		board[getBoardRow()][getBoardCol() + 1] = board[getBoardRow()][getBoardCol() + 1];
+	if (!getDigitHere()) { // since we checked the column in each row, start placing them 
+		board[getBoardRow()][getBoardCol()] = std::format(" {} ", curShip.getPieceNum());
+		//std::cout << board[getBoardRow()][getBoardCol()];
+		curShip.nextRow(); // move the row over to place them on the next row
+		curShip.increaseShipPieceCounter();
 	}
+	return;
 }
-
 
 void Board::zeroBoardRC() {
 	boardCol = 0;

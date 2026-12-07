@@ -30,7 +30,7 @@ void Battleship::endState() {
 	if (player1.saveShotsAsk()) { // ask if the user wants to save the shots taken
 		player1.saveShots();
 	}
-	saveBoard(); // after eveything, save the board that was used to show shots
+	saveBoard(); // after everything, save the board that was used to show shots
 	return;
 }
 

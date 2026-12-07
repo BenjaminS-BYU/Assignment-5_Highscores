@@ -9,7 +9,7 @@ private:
 	bool digitHere = false;
 	bool shipOutOfBounds = false;
 	std::string boardChar = "";
-	
+	std::string alpha[11] = { "   ", " A ", " B ", " C ", " D ", " E ", " F ", " G ", " H ", " I ", " J " }; /// initalize the row of letters with spaces and an empty space for the top left corrner
 
 public:
 	/**
