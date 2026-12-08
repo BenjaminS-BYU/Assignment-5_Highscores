@@ -147,6 +147,7 @@
     <ClCompile Include="Ship.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <Text Include="highScores.txt" />
     <Text Include="load.txt" />
     <Text Include="shots.txt" />
     <Text Include="shotsBoard.txt" />

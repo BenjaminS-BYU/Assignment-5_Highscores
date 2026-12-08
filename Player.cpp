@@ -3,6 +3,10 @@
 #include <iostream> // cout and cin 
 #include <fstream> // for files
 #include <windows.h> // for colors! Claude helped me find this, only works on windows 
+#include <cmath>
+#include <chrono>
+#include <iomanip>
+#include <ctime>
 
 
 /// Player functions
@@ -494,8 +498,76 @@ void Player::increaseShipsFloating() {
 	return;
 }
 
-int Player::calHighScore() const {
-	return shotsTakenCounter-hits;
+void Player::highScore() {
+	std::cout << std::format("\nSunk the ships in {} shots with {} hits and {} misses\n", getShotsTakenCounter(), getHits(), getMisses());
+	calHS();
+	addHSToFile(); // add the current highscore to the file
+	getHSFromFile();
+	displayHighScore(); // display the highscores
+	return;
+}
+
+void Player::calHS() {
+	if (shotsTakenCounter == 0) {
+		return;
+	}
+	currentHighScore = ((hits * 1000) / shotsTakenCounter); // 17 hits * 1000 = 17000/17 = 1000 = 100% accuracy 
+	// 17*1000 = 17000/83 = 204 accuracy, worst
+	return;
+}
+
+void Player::getHSFromFile() {
+	std::ifstream loadFile("highScores.txt");
+	if (loadFile.fail()) {
+		std::cout << "\nInput file could not open\n";
+		return;
+	}
+	int hs = 0;
+	while (!loadFile.eof()) { /// while it isn't the end of the file
+		loadFile >> hs;
+		highScoresVector.push_back(hs);
+	}
+	sortHighScores();
+	loadFile.close();
+	return;
+}
+
+void Player::sortHighScores() {
+	if (highScoresVector.size() > 1) {
+		std::sort(highScoresVector.begin(), highScoresVector.end(), std::greater<>());
+	}
+	return;
+}
+
+void Player::addHSToFile(){
+	//// Get current time
+	//auto now = std::chrono::system_clock::now();
+	//std::time_t now_time = std::chrono::system_clock::to_time_t(now);
+	std::ofstream saveFile("highScores.txt", std::ios::app);
+	if (saveFile.fail()) { /// if we couldn't open, just return
+		std::cout << "Can't open file";
+		return;
+	}
+	saveFile << "\n" << currentHighScore;
+	saveFile.close();
+	return;
+}
+void Player::displayHighScore() const{
+	std::cout << std::format("\nYou shot with {}% accuracy", currentHighScore/10);
+	std::cout << "\nPrevious High scores:\n";
+	displayHighScoresVector();
+	return;
+}
+
+void Player::displayHighScoresVector() const {
+	if (highScoresVector.size() == 0) {
+		std::cout << "\nNo high scores recorded\n";
+		return;
+	}
+	for (int i = 0; i < 10; i++) { // Show only 10 of the best scores
+		std::cout << i + 1 << ": " << (highScoresVector.at(i)/10) << "%" << std::endl;
+	}
+	return;
 }
 
 void Player::increaseShipHitCounters() {
@@ -518,4 +590,13 @@ void Player::increaseMisses() {
 
 int Player::getMisses() const {
 	return misses;
+}
+
+void Player::setName(std::string n) {
+	name = n;
+	return;
+}
+
+std::string Player::getName() const {
+	return name;
 }

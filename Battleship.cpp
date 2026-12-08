@@ -25,6 +25,7 @@ void Battleship::runGame() {
 void Battleship::endState() {
 	clearScreen();
 	emptyBoard.drawBoard();
+	player1.highScore();
 	if (player1.getPlayerShipsSize() == 0) {
 		std::cout << "\nYou have Sunk all the ships!\n";
 	}

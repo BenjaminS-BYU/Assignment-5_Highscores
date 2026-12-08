@@ -124,3 +124,49 @@ F7 - Hit
 D8 - Hit
 D9 - Hit
 D10 - Hit
+
+Total Shots = '19'
+Hits        = '17'
+Misses      = '2'
+
+A9 - Hit
+B9 - Hit
+C6 - Hit
+D6 - Hit
+E6 - Hit
+F6 - Hit
+C5 - Miss
+D5 - Hit
+E5 - Hit
+F5 - Hit
+G5 - Hit
+H5 - Hit
+J2 - Hit
+J3 - Hit
+J4 - Hit
+G7 - Hit
+H7 - Hit
+I7 - Miss
+F7 - Hit
+
+Total Shots = '17'
+Hits        = '17'
+Misses      = '0'
+
+A9 - Hit
+A10 - Hit
+B2 - Hit
+C2 - Hit
+B3 - Hit
+B5 - Hit
+B4 - Hit
+C3 - Hit
+C4 - Hit
+I2 - Hit
+E8 - Hit
+F8 - Hit
+G8 - Hit
+I3 - Hit
+I4 - Hit
+I5 - Hit
+I6 - Hit

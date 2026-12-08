@@ -22,6 +22,7 @@ private:
 	int misses = 0; // track of misses
 	int shipsSunk = 0; // keep track of how many ships have sunk
 	int shotsTakenCounter = 0; // track of ho wany shots in total
+	int currentHighScore = 0;
 
 	//Bools
 	bool isHit = false; // track if hit or not
@@ -45,6 +46,7 @@ private:
 	 */
 	std::vector<Ship> playerShips = { carrier, battleship, cruiser, submarine, destroyer };
 	std::vector<std::string> shotsTaken = {};
+	std::vector<int> highScoresVector = {};
 
 public:
 	
@@ -104,6 +106,8 @@ public:
 	*/
 	int getNumOfShipsFloating() const;
 
+	std::string getName() const;
+
 
 
 	// Mutators
@@ -131,6 +135,8 @@ public:
 	void setIsHit(bool hitStatus);
 
 	void setColor(int color);
+
+	void setName(std::string n);
 
 	
 
@@ -277,7 +283,14 @@ public:
 	 */
 	void increaseShipsFloating();
 
-	int calHighScore() const;
+	void highScore();
 
 	void increaseShipHitCounters();
+
+	void calHS();
+	void getHSFromFile(); 
+	void addHSToFile() ; 
+	void displayHighScore() const; 
+	void sortHighScores() ;
+	void displayHighScoresVector() const;
 	};

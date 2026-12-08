@@ -44,6 +44,9 @@
     <Text Include="shotsBoard.txt">
       <Filter>Source Files</Filter>
     </Text>
+    <Text Include="highScores.txt">
+      <Filter>Source Files</Filter>
+    </Text>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Battleship.h">
