@@ -31,12 +31,16 @@
 #include "Battleship.h" // Includes: "Player.h" which includes ("Board.h"(Includes string), "Ship.h"(Includes string), and <vector>)
 #include "functions.h" // No includes 
 int main() {
+	do {
 	Player p("Player");
-	for (int i = 0; i < 10; i++) {
-		p.makeBoard();
-		p.placeShipsRandom();
-		p.displayBoard();
-	}
+	p.makeBoard();
+	p.placeShipsRandom();
+	p.displayBoard();
+	if (p.getNumOfShipsFloating() == 5) {
+		Battleship game(p); /// create an instance of a battleship game with two players 
+		game.runGame(); /// run the game
+	}  // ask if the user wants to go again
+	} while (askToRun());
 	return 0;
 }
 /************************************************************** End of main.cpp *************************************************************/

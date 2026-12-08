@@ -1,0 +1,25 @@
+
+Total Shots = '20'
+Hits        = '17'
+Misses      = '3'
+
+B9 - Hit
+C9 - Hit
+C1 - Hit
+C2 - Hit
+C3 - Hit
+C4 - Hit
+C5 - Miss
+C6 - Miss
+E6 - Hit
+F6 - Hit
+G6 - Hit
+H6 - Hit
+I6 - Hit
+H7 - Hit
+H8 - Hit
+H9 - Hit
+E7 - Hit
+F7 - Miss
+D7 - Hit
+C7 - Hit

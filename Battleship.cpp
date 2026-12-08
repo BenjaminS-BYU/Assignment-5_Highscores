@@ -4,7 +4,6 @@
 #include <fstream> // for files
 
 void Battleship::runGame() {
-	player1.quick(); // set up the player's board from the file
 	clearScreen(); // Moves the console log up so the screen looks nice
 	emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
 	while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
