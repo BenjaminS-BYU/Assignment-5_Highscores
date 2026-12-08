@@ -2,6 +2,7 @@
 #include <format> // format my cout
 #include <iostream> // cout and cin 
 #include <fstream> // for files
+#include <windows.h>
 
 
 /// Player functions
@@ -16,12 +17,12 @@ std::string Player::getCurrentCoor() const {
 }
 
 void Player::makeBoard(std::string boardChar) {
-	board.makeEmptyBoard(boardChar);
+	playerBoard.makeEmptyBoard(boardChar);
 	return;
 }
 
 void Player::displayBoard() {
-	board.drawBoard();
+	playerBoard.drawBoard();
 	return;
 }
 
@@ -43,29 +44,34 @@ const int Player::getShotsTakenCounter() const {
 	return shotsTakenCounter;
 }
 
+void Player::setColor(int color) {
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
+}
+
 
 void Player::getAllShips(std::string c) const {
 	if (getNumOfShipsFloating() > 0) { // if the number of ships is greater than 0
 		if (c == "name") { // if you just want the names
-			std::cout << "\nShip Names:\n";
+			std::cout << "\nShips Left " << playerShips.size() << ": ";
 		}
-		else if (c == "ship") { // of the ship size
-			std::cout << "\nShip Size:\n";
+		else if (c == "size") { // or the ship size
+			std::cout << "\nShip Size: ";
 		}
 		else { // else you want both
-			std::cout << "\nShip Name and (Size)\n";
+			std::cout << "\nShip left " << playerShips.size() << ":\nName and (Size): \n";
 		}
 		for (Ship ship : playerShips) { // iterate through the vector and display the ship info
 			if (c == "name") {
-				std::cout << "\n" << ship.getName() << std::endl;
+				std::cout << ship.getName() << " ";
 			}
-			else if (c == "ship") {
-				std::cout << "\n" << ship.getShipSize() << std::endl;
+			else if (c == "size") {
+				std::cout << ship.getShipSize() << " ";
 			}
 			else {
-				std::cout << "\n" << ship.getName() << " (" << ship.getShipSize() << ") Placed number: " << ship.getPieceNum() << std::endl;
+				std::cout << ship.getName() << " (" << ship.getShipSize() << ")" << " ";
 			}
 		}
+		std::cout << std::endl;
 	}
 	else {
 		std::cout << "\nNo ships to show\n";
@@ -116,7 +122,7 @@ void Player::quick() {
 
 void Player::removeShip(std::string name) {
 	int shipIndex = 0;
-	for (Ship ship : playerShips) { // iterate through the ship vector and find the ship with the same name
+	for (Ship& ship : playerShips) { // iterate through the ship vector and find the ship with the same name
 		if (name == ship.getName()) {
 			playerShips.erase(playerShips.begin() + shipIndex); // remove it from the vector
 			return;
@@ -130,8 +136,9 @@ void Player::removeShip(std::string name) {
 
 
 void Player::turn() {
-	shoot();
 	displayShots();
+	shoot();
+	increaseShipHitCounters();
 	return;
 }
 
@@ -142,7 +149,7 @@ void Player::shoot() {
 		std::cout << "\nChoose Row(A - J) and Column(1 - 10) to shoot (ex. A5): ";
 		goodCoor = coorIsGood();
 	} while (!goodCoor);
-	setIsHit(checkShot(board.board));
+	setIsHit(checkShot(playerBoard.board));
 	if (getIsHit()) { // if the hit is true 
 		increaseHits(); // increase player hits
 		setCurrentCoor(getCurrentCoor() + " - Hit"); // make the users input the coordinates to put in the shots.txt file
@@ -262,7 +269,7 @@ bool Player::charToRowNumPlayer(char row, int& numRow) {
 }
 
 bool Player::checkShot(std::string(&b)[11][11]) {
-	int size = board.getBoardSize();
+	int size = playerBoard.getBoardSize();
 	for (int boardRow = 0; boardRow < size; boardRow++) {
 		for (int boardCol = 0; boardCol < size; boardCol++) {
 			if (getShotCol() == boardCol && getShotRow() == boardRow) {
@@ -275,6 +282,9 @@ bool Player::checkShot(std::string(&b)[11][11]) {
 					else if (isspace(static_cast<unsigned char>(c))) {
 						continue;
 					}
+					else if (c == '.') {
+						b[boardRow][boardCol] = " * ";
+					}
 					else {
 						if (c == '-') {
 							std::cout << "\nAlready Hit here\n";
@@ -282,7 +292,9 @@ bool Player::checkShot(std::string(&b)[11][11]) {
 							return true;
 						}
 						else {
-							std::cout << "\nAlready Shot here\n";
+							if (c == '*') {
+								std::cout << "\nAlready Shot here\n";
+							}
 							return false;
 						}
 					}
@@ -383,14 +395,15 @@ void Player::saveShots() {
 }
 
 void Player::displayShots() {
-	std::cout << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
-	std::cout << std::format("Hits        = '{}'\n", getHits());
-	std::cout << std::format("Misses      = '{}'\n\n", getMisses());
+	setColor(14); std::cout << std::format("\nTotal Shots = {}\n", getShotsTakenCounter());
+	setColor(10); std::cout << std::format("Hits        = {}\n", getHits());
+	setColor(12); std::cout << std::format("Misses      = {}\n\n", getMisses());
+	setColor(15);
 	for (int i = 0; i < shotsTaken.size(); i++) {
-		// save to file and show to the user
-		std::cout << shotsTaken.at(i);
-		std::cout << std::endl;
+		std::cout << "(" << shotsTaken.at(i) << ") ";
 	}
+	std::cout << std::endl;
+	return;
 }
 
 void Player::setIsHit(bool hitStatus) {
@@ -409,21 +422,23 @@ int Player::getShotRow() const {
 void Player::hitShip(const int c) {
 	//Find the ship to hit and increase its hit counter
 	for (Ship& ship : playerShips) {
-		if (ship.getPieceNum() == c) {
+		if (ship.getPieceNum() == c && ship.getIsFloating()) {
 			ship.increaseHits();
+			ship.setIsHitShip(true);
 			// If counter is greater than or equal to their total ship size, then let then sink
 			if (ship.getAmountOfHits() >= ship.getShipSize()) {
+				ship.setIsFloating(false);
 				/*{
 				\x1B[2J is the ESC character followed by[2J, which erases the entire screen
 				(the "Erase in Display" command, with parameter 2 meaning "everything"). \x1B[H moves the cursor to the
 				home position(row 1, column 1, top - left).
 				}*/
 				std::cout << "\x1B[2J\x1B[H"; 
-				
-				std::cout << "\n" << ship.getName() << " Has sunk!\n";
-				ship.setIsSunk(true); // Sink the ship
-				numOfShipsStartDown(); 
+				std::cout << "\n" << ship.getName() << " Has sunk in " << ship.getHitToSink() + 1 << " shots!\n";
+				ship.setIsFloating(false); // Sink the ship
+				numOfShipsStartDown();
 				removeShip(ship.getName());// Take it out of player ships vector 
+				getAllShips("name");
 			}
 		}
 	}
@@ -461,30 +476,33 @@ void Player::decMisses() {
 }
 
 void Player::placeShipsRandom() {
-	bool canPlace = false; // to keep checking the coordinates 
-	for (Ship ship : playerShips) {
+	for (Ship& ship : playerShips) {
 		do {
-			ship.setRowIsChecked(false);
-			ship.setColIsChecked(false);
-			ship.setShipPieceCounter(0);
 			ship.setRandomPlacement();
-			//std::cout << "For ship: " << ship.getName() << std::endl;
-			//std::cout << "Piece Num: " << ship.getPieceNum() << std::endl;
-			//std::cout << "Align Num: " << ship.getAlignNum() << std::endl;
-			//std::cout << "Row Num: " << ship.getRowNum() << std::endl;
-			//std::cout << "Col Num: " << ship.getColNum() << std::endl;
-			board.canPlace(ship);
-			canPlace = ship.getIsFloating();
-			if (canPlace) {
+			ship.setIsFloating(playerBoard.canPlace(ship));
+			if (ship.getIsFloating()) {
 				increaseShipsFloating();
 			}
-		} while (!canPlace);
+		} while (!ship.getIsFloating());
 	}
 return;
 }
 
 void Player::increaseShipsFloating() {
 	numOfShipsFloating++;
+	return;
+}
+
+int Player::calHighScore() const {
+	return shotsTakenCounter-hits;
+}
+
+void Player::increaseShipHitCounters() {
+	for (Ship& ship : playerShips) {
+		if (ship.getIsHitShip() && ship.getIsFloating()) {
+			ship.increaseHitToSinkCounter();
+		}
+	}
 	return;
 }
 

@@ -16,10 +16,12 @@ private:
 	std::string name = ""; // ship name
 	int colNum = 0, rowNum = 0; // its starting row and col
 	int amountOfHits = 0, pieceNum = 0; // save it's hits, and the number it is set down with 
-	bool isSunk = false, isFloating = false; // keep track if the ship is sunk or not
+	bool isFloating = false; // keep track if the ship is sunk or not
 	int alignNum = 0;
 	int shipPieceCounter = 0, endRowSpot = 0;
 	bool rowIsChecked = false, colIsChecked = false;
+	int hitToSink = 0;
+	bool isHit = false;
 
 public:
 	/**
@@ -64,11 +66,6 @@ public:
 	 * @return pieceNum
 	 */
 	int getPieceNum() const;
-	/**
-	 * @brief getter for isSunk
-	 * @return isSunk's status
-	 */
-	bool getIsSunk() const;
 
 	int getAlignNum() const;
 	int getShipPieceCounter() const;
@@ -76,7 +73,8 @@ public:
 	bool getRowIsChecked() const;
 	bool getColIsChecked() const;
 	bool getIsFloating() const;
-
+	int getHitToSink() const;
+	bool getIsHitShip() const;
 
 
 
@@ -94,11 +92,6 @@ public:
 	 * @see getColNum
 	 */
 	void setColNum(int col);
-	/**
-	 * @brief set the isSunk variable
-	 * @param sunkOrNah the bool to set it to
-	 */
-	void setIsSunk(bool sunkOrNah);
 
 	void setAlignNum(int aN);
 	void setEndRowSpot(int endSpot);
@@ -106,6 +99,7 @@ public:
 	void setColIsChecked(bool set);
 	void setShipPieceCounter(int set);
 	void setIsFloating(bool set);
+	void setIsHitShip(bool set);
 
 	
 
@@ -129,5 +123,6 @@ public:
 
 	void increaseShipRowEnd();
 	void increaseShipPieceCounter();
+	void increaseHitToSinkCounter();
 	
 };

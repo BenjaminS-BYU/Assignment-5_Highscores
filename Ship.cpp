@@ -27,13 +27,6 @@ void Ship::setColNum(int col) {
  int Ship::getPieceNum() const{
 	return pieceNum;
 }
-void Ship::setIsSunk(bool sunkOrNah) {
-	isSunk = sunkOrNah;
-	return;
-}
- bool Ship::getIsSunk() const{
-	return isSunk;
-}
 
  int Ship::getAlignNum() const {
 	 return alignNum;
@@ -57,6 +50,14 @@ void Ship::setIsSunk(bool sunkOrNah) {
 	 return isFloating;
  }
 
+ int Ship::getHitToSink() const {
+	 return hitToSink;
+ }
+
+ bool Ship::getIsHitShip() const {
+	 return isHit;
+ }
+
 
 void Ship::increaseHits() {
 	amountOfHits++;
@@ -74,6 +75,11 @@ void Ship::nextCol() {
 
 void Ship::increaseShipPieceCounter() {
 	shipPieceCounter++;
+	return;
+}
+
+void Ship::increaseHitToSinkCounter() {
+	hitToSink++;
 	return;
 }
 
@@ -111,7 +117,15 @@ void Ship::setIsFloating(bool set) {
 	return;
 }
 
+void Ship::setIsHitShip(bool set) {
+	isHit = set;
+	return;
+}
+
 void Ship::setRandomPlacement() {
+	setRowIsChecked(false);
+	setColIsChecked(false);
+	setShipPieceCounter(0);
 	setAlignNum(randNum(2));
 	// if the ship size Plus the row or col is greater than 11, repick
 	if (getAlignNum() == 1) { 

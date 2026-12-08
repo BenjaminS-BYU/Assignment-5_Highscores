@@ -33,7 +33,7 @@ private:
 		 destroyer{2, "Destroyer", 5}; //Initalizing my ships
 
 	//Board
-	Board board; // initialize a board for this player
+	Board playerBoard; // initialize a board for this player
 
 	/**
 	 * @brief A vector to hold all my ships 
@@ -129,6 +129,8 @@ public:
 	 * @param hitStatus the bool value 
 	 */
 	void setIsHit(bool hitStatus);
+
+	void setColor(int color);
 
 	
 
@@ -274,4 +276,8 @@ public:
 	 * @brief Increase the numOfShipsFloating member
 	 */
 	void increaseShipsFloating();
+
+	int calHighScore() const;
+
+	void increaseShipHitCounters();
 	};

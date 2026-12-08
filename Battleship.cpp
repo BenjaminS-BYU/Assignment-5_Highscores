@@ -10,6 +10,7 @@ void Battleship::runGame() {
 	if (player1.getNumOfShipsFloating() == 5) {
 		clearScreen(); // Moves the console log up so the screen looks nice
 		emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
+		player1.getAllShips();
 		while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
 			emptyBoard.drawBoard(); // show the empty board for shooting
 			player1.turn(); // have the player shoot

@@ -117,7 +117,6 @@ bool Board::canPlace(Ship& curShip) {
 				}
 			}
 			else {
-				curShip.setIsFloating(true);
 				board[getBoardRow()][getBoardCol() + 1] = board[getBoardRow()][getBoardCol() + 1];
 			}
 		}
@@ -164,9 +163,6 @@ void Board::horizontalAlignment(Ship& curShip) {
 	}
 	return;
 }
-
-
-
 
 void Board::verticalAlignment(Ship& curShip) {
 	// Check if the column the ship is being placed in has been checked already
