@@ -23,3 +23,104 @@ E7 - Hit
 F7 - Miss
 D7 - Hit
 C7 - Hit
+
+Total Shots = '39'
+Hits        = '19'
+Misses      = '20'
+
+C3 - Hit
+C4 - Hit
+C5 - Hit
+C6 - Hit
+C2 - Miss
+C8 - Miss
+C7 - Hit
+E2 - Miss
+G2 - Miss
+J2 - Miss
+A3 - Miss
+D3 - Miss
+F3 - Miss
+H3 - Miss
+I3 - Miss
+F5 - Miss
+G6 - Hit
+H7 - Hit
+G6 - Hit
+G7 - Hit
+G8 - Miss
+G5 - Hit
+G4 - Hit
+I6 - Miss
+I7 - Miss
+H7 - Hit
+H6 - Hit
+H8 - Hit
+I9 - Miss
+J9 - Miss
+J6 - Miss
+J3 - Miss
+J5 - Miss
+J10 - Miss
+E1 - Hit
+F1 - Hit
+H4 - Hit
+I4 - Hit
+J4 - Hit
+
+Total Shots = '17'
+Hits        = '17'
+Misses      = '0'
+
+B2 - Hit
+B2 - Hit
+B2 - Hit
+B2 - Hit
+B2 - Hit
+B3 - Hit
+B4 - Hit
+B5 - Hit
+C7 - Hit
+C8 - Hit
+C9 - Hit
+C9 - Hit
+E2 - Hit
+F2 - Hit
+D4 - Miss
+E4 - Miss
+F4 - Miss
+E4 - Miss
+F4 - Miss
+D5 - Hit
+E5 - Hit
+F5 - Hit
+E6 - Hit
+E7 - Hit
+E8 - Hit
+E9 - Hit
+E10 - Hit
+
+Total Shots = '17'
+Hits        = '17'
+Misses      = '0'
+
+A5 - Hit
+A5 - Hit
+B5 - Hit
+C5 - Hit
+D5 - Hit
+E5 - Hit
+F4 - Hit
+E4 - Miss
+D3 - Miss
+G4 - Hit
+H4 - Hit
+G5 - Hit
+G6 - Hit
+C7 - Hit
+D7 - Hit
+E7 - Hit
+F7 - Hit
+D8 - Hit
+D9 - Hit
+D10 - Hit

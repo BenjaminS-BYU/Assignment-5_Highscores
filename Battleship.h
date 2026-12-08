@@ -7,16 +7,11 @@
  */
 class Battleship {
 private:
-	Player& player1; // Players are initialized
+	Player player1{"Player"}; // Player is initialized
 	bool running = true; // keeps track of the running state of the game
 	Board emptyBoard; // create an empty board to show to the user
 
 public:
-	/**
-	 * @brief Battleship ctor
-	 * @param p1 the player 1
-	 */
-	Battleship(Player& p1) : player1(p1) {}
 
 	// Accessors
 	/**

@@ -4,14 +4,19 @@
 #include <fstream> // for files
 
 void Battleship::runGame() {
-	clearScreen(); // Moves the console log up so the screen looks nice
-	emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
-	while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
-		emptyBoard.drawBoard(); // show the empty board for shooting
-		player1.turn(); // have the player shoot
-		// set that shot on the board
-		emptyBoard.setHit(player1.getShotRow(), player1.getShotCol(), player1.getIsHit());
-	}
+	player1.makeBoard();
+	player1.placeShipsRandom();
+	player1.displayBoard();
+	if (player1.getNumOfShipsFloating() == 5) {
+		clearScreen(); // Moves the console log up so the screen looks nice
+		emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
+		while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
+			emptyBoard.drawBoard(); // show the empty board for shooting
+			player1.turn(); // have the player shoot
+			// set that shot on the board
+			emptyBoard.setHit(player1.getShotRow(), player1.getShotCol(), player1.getIsHit());
+		}
+	}  // ask if the user wants to go again
 	endState(); // show the end state of the game
 	return;
 }

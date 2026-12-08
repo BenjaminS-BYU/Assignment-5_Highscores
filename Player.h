@@ -226,10 +226,10 @@ public:
 	bool checkShot(std::string (&b)[11][11]);
 
 	
-	/**
-	 * @brief load ships from the load.txt file
-	 */
-	void loadShips();
+	///**
+	// * @brief load ships from the load.txt file
+	// */
+	//void loadShips();
 
 	/**
 	 * @brief ask if the user wants to save the shots done
@@ -258,6 +258,12 @@ public:
 	 * @brief increase the total hits by a player
 	 */
 	void increaseHits();
+
+	void decHits();
+	void decCounter();
+	void decMisses();
+
+	void displayShots();
 	
 	/**
 	 * @brief Have a random generator place numbers into certain functions to place ships on the player's board

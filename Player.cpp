@@ -131,6 +131,7 @@ void Player::removeShip(std::string name) {
 
 void Player::turn() {
 	shoot();
+	displayShots();
 	return;
 }
 
@@ -276,9 +277,12 @@ bool Player::checkShot(std::string(&b)[11][11]) {
 					}
 					else {
 						if (c == '-') {
+							std::cout << "\nAlready Hit here\n";
+							decHits();
 							return true;
 						}
 						else {
+							std::cout << "\nAlready Shot here\n";
 							return false;
 						}
 					}
@@ -303,36 +307,37 @@ int Player::getShotCol() const {
 	return shotCol;
 }
 
-void Player::loadShips() {
-	std::ifstream loadFile("load.txt");
-	if (loadFile.fail()) {
-		std::cout << "\nInput file could not open\n";
-		return;
-	}
-	while (!loadFile.eof()) { /// while it isn't the end of the file
-		for (int i = 0; i < board.getBoardSize(); i++) { /// iterate over its rows
-			for (int j = 0; j < board.getBoardSize(); j++) { /// Its columns
-				std::string line, addElement; /// make line and addElement strings
-				getline(loadFile, line); /// iterate over line's chars
-				for (char c : line) {
-					addElement += c;
-					if (addElement.size() == 3) {
-						board.board[i][j] = addElement; /// add the three values to the grid ex. " 1 " with spaces as two elements 
-						j++; /// move to the next column
-						addElement = ""; /// empty out the element
-						continue;
-					}
-				}
-			}
-		}
-
-	}
-	loadFile.close();
-}
+//void Player::loadShips() {
+//	std::ifstream loadFile("load.txt");
+//	if (loadFile.fail()) {
+//		std::cout << "\nInput file could not open\n";
+//		return;
+//	}
+//	while (!loadFile.eof()) { /// while it isn't the end of the file
+//		for (int i = 0; i < board.getBoardSize(); i++) { /// iterate over its rows
+//			for (int j = 0; j < board.getBoardSize(); j++) { /// Its columns
+//				std::string line, addElement; /// make line and addElement strings
+//				getline(loadFile, line); /// iterate over line's chars
+//				for (char c : line) {
+//					addElement += c;
+//					if (addElement.size() == 3) {
+//						board.board[i][j] = addElement; /// add the three values to the grid ex. " 1 " with spaces as two elements 
+//						j++; /// move to the next column
+//						addElement = ""; /// empty out the element
+//						continue;
+//					}
+//				}
+//			}
+//		}
+//
+//	}
+//	loadFile.close();
+//}
 
 bool Player::saveShotsAsk() {
 	std::string saveShots; //a string to parse through that the user types
 	bool validInput = true;
+	displayShots();
 	do {
 		std::cout << "\nWould you like to save your shots? (Y/N): ";
 		std::getline(std::cin, saveShots);
@@ -366,20 +371,26 @@ void Player::saveShots() {
 	saveFile << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
 	saveFile << std::format("Hits        = '{}'\n", getHits());
 	saveFile << std::format("Misses      = '{}'\n\n", getMisses());
-	// save to file then show to user
-	std::cout << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
-	std::cout << std::format("Hits        = '{}'\n", getHits());
-	std::cout << std::format("Misses      = '{}'\n\n", getMisses());
+	// save to file
 	for (int i = 0; i < shotsTaken.size(); i++) {
 		saveFile << shotsTaken.at(i);
 		saveFile << std::endl;
-		// save to file and show to the user
-		std::cout << shotsTaken.at(i);
-		std::cout << std::endl;
+		// save to file
 	}
 	saveFile.close();
 	std::cout << "\nSaved to 'shots.txt' file\n";
 	return;
+}
+
+void Player::displayShots() {
+	std::cout << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
+	std::cout << std::format("Hits        = '{}'\n", getHits());
+	std::cout << std::format("Misses      = '{}'\n\n", getMisses());
+	for (int i = 0; i < shotsTaken.size(); i++) {
+		// save to file and show to the user
+		std::cout << shotsTaken.at(i);
+		std::cout << std::endl;
+	}
 }
 
 void Player::setIsHit(bool hitStatus) {
@@ -431,6 +442,21 @@ size_t Player::getPlayerShipsSize() const {
 
 void Player::increaseHits() {
 	hits++;
+	return;
+}
+
+void Player::decHits() {
+	hits--;
+	return;
+}
+
+void Player::decCounter() {
+	shotsTakenCounter--;
+	return;
+}
+
+void Player::decMisses() {
+	misses--;
 	return;
 }
 

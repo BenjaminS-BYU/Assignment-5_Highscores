@@ -32,14 +32,8 @@
 #include "functions.h" // No includes 
 int main() {
 	do {
-	Player p("Player");
-	p.makeBoard();
-	p.placeShipsRandom();
-	p.displayBoard();
-	if (p.getNumOfShipsFloating() == 5) {
-		Battleship game(p); /// create an instance of a battleship game with two players 
-		game.runGame(); /// run the game
-	}  // ask if the user wants to go again
+		Battleship game; /// create an instance of a battleship game with two players 
+		game.runGame();
 	} while (askToRun());
 	return 0;
 }
