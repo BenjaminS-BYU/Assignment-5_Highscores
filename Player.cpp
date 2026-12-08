@@ -2,7 +2,7 @@
 #include <format> // format my cout
 #include <iostream> // cout and cin 
 #include <fstream> // for files
-#include <windows.h>
+#include <windows.h> // for colors! Claude helped me find this, only works on windows 
 
 
 /// Player functions
@@ -45,6 +45,7 @@ const int Player::getShotsTakenCounter() const {
 }
 
 void Player::setColor(int color) {
+	// again Claude helped me with making this color fucntion
 	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
