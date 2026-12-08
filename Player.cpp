@@ -45,7 +45,7 @@ const int Player::getShotsTakenCounter() const {
 }
 
 void Player::setColor(int color) {
-	// again Claude helped me with making this color fucntion
+	// again Claude helped me with making this color function
 	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
@@ -56,10 +56,10 @@ void Player::getAllShips(std::string c) const {
 			std::cout << "\nShips Left " << playerShips.size() << ": ";
 		}
 		else if (c == "size") { // or the ship size
-			std::cout << "\nShip Size: ";
+			std::cout << "\nShips Size: ";
 		}
 		else { // else you want both
-			std::cout << "\nShip left " << playerShips.size() << ":\nName and (Size): \n";
+			std::cout << "\nShips left " << playerShips.size() << ":\nName and (Size): \n";
 		}
 		for (Ship ship : playerShips) { // iterate through the vector and display the ship info
 			if (c == "name") {
