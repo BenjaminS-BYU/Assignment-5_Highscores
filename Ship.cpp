@@ -112,9 +112,22 @@ void Ship::setIsFloating(bool set) {
 }
 
 void Ship::setRandomPlacement() {
-	setRowNum(randNum(10));
-	setColNum(randNum(10));
 	setAlignNum(randNum(2));
+	// if the ship size Plus the row or col is greater than 11, repick
+	if (getAlignNum() == 1) { 
+		// For horizontal, if the column is too close to the end of the board, 
+		// or the col Plus the ship size is greater than 11, then we can pick the number again
+		setRowNum(randNum(10));
+		do {
+			setColNum(randNum(10));
+		} while ((getShipSize() + getColNum()) > 11);
+	}
+	else {
+		setColNum(randNum(10));
+		do {
+			setRowNum(randNum(10));
+		} while ((getShipSize() + getRowNum()) > 11);
+	}
 	return;
 }
 int Ship::randNum(int amount) {

@@ -442,7 +442,13 @@ void Player::placeShipsRandom() {
 			ship.setColIsChecked(false);
 			ship.setShipPieceCounter(0);
 			ship.setRandomPlacement();
-			canPlace = board.canPlace(ship);
+			//std::cout << "For ship: " << ship.getName() << std::endl;
+			//std::cout << "Piece Num: " << ship.getPieceNum() << std::endl;
+			//std::cout << "Align Num: " << ship.getAlignNum() << std::endl;
+			//std::cout << "Row Num: " << ship.getRowNum() << std::endl;
+			//std::cout << "Col Num: " << ship.getColNum() << std::endl;
+			board.canPlace(ship);
+			canPlace = ship.getIsFloating();
 			if (canPlace) {
 				increaseShipsFloating();
 			}

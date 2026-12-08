@@ -32,9 +32,11 @@
 #include "functions.h" // No includes 
 int main() {
 	Player p("Player");
-	p.makeBoard();
-	p.placeShipsRandom();
-	p.displayBoard();
+	for (int i = 0; i < 10; i++) {
+		p.makeBoard();
+		p.placeShipsRandom();
+		p.displayBoard();
+	}
 	return 0;
 }
 /************************************************************** End of main.cpp *************************************************************/
