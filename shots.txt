@@ -151,3 +151,27 @@ G4 - Hit
 D6 - Hit
 E6 - Hit
 F6 - Hit
+:kerri
+.Shots  = '18'
+.Hits   = '17'
+.Misses = '1'
+.Score  = '944'
+
+J5 - Hit
+F5 - Miss
+J2 - Hit
+J3 - Hit
+J4 - Hit
+J6 - Hit
+E3 - Hit
+F3 - Hit
+G3 - Hit
+H3 - Hit
+H6 - Hit
+H7 - Hit
+F9 - Hit
+G9 - Hit
+H9 - Hit
+B10 - Hit
+C10 - Hit
+D10 - Hit

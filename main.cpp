@@ -9,22 +9,13 @@
  * @startdate 2026-12-05
  * 
  * @details The final assignment for CIT1154 C01. This assignment will deal with pulling data from a save file and 
- * playing a game of battleship with a simple AI to place ships.
+ * playing a game of battleship with a simple randomness to place ships.
  * 
  * @lastupdate: 2026-12-09
  * @duedate:    2026-12-11
  *
- * 
- * TODO:
- * Add a good high score 
- * 
- * DONE:
- * 
  * KNOWN BUGS:
- * There is a bug where sometimes the ships when being placed will place over each other, this has happened maybe 3 times to me
- * 
- * FOR LATER:
- * 
+ * There is a bug where sometimes the ships when being placed will place over each other, this has happened maybe 3 times to me(Maybe fixed this... idk)
  ***********************************************************************************************************************************************/
 
  /************************************************************** start of main.cpp *************************************************************/

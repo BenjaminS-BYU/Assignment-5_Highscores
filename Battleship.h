@@ -63,8 +63,14 @@ public:
 	 */
 	void saveBoard();
 
+	/**
+	 * @brief a simple function to show what is in the highScores.txt file but only the names to the score
+	 */
 	void seeHS();
 
+	/**
+	 * @brief ask to see the highScore's info
+	 */
 	void askToSeeHS();
 
 };

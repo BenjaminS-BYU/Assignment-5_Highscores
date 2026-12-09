@@ -25,7 +25,7 @@ void Battleship::endState() {
 	clearScreen();
 	emptyBoard.drawBoard();
 	player1.highScore();
-	if (player1.getPlayerShipsSize() == 0) {
+	if (player1.getPlayerShipsSize() == 0) { // if there are no ships
 		std::cout << "\nYou have Sunk all the ships!\n";
 	}
 	else {
@@ -45,13 +45,13 @@ void Battleship::endState() {
 }
 
 void Battleship::askToSeeHS() {
-	bool go = false;
+	bool go = false; // control bool
 	do {
-		std::string cString = "";
+		std::string cString = ""; // user's input
 		std::cout << "\nWould you like to see the High Score's info? (Y/N): ";
 		getline(std::cin, cString);
-		if (cString == "Y" || cString == "y") {
-			seeHS();
+		if (cString == "Y" || cString == "y") { // check if the whole string is just Y or y
+			seeHS(); // show the highScores file
 		}
 		else if (cString == "N" || cString == "n"){
 			break;
@@ -71,6 +71,11 @@ void Battleship::seeHS() {
 		std::cout << "Can't open file";
 		return;
 	}
+	/*
+	* While the file is open, grab the line, find the ':'
+	* print what comes after (the player's name)
+	* then find the '.' and show the data after that
+	*/
 	while (!outputFile.eof()) {
 		std::string line = "";
 		getline(outputFile, line);
