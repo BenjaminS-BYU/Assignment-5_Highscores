@@ -1,6 +1,6 @@
 /************************************************************************************************************************************************
  * Assignment 5
- * @author Benjamin Strong (ID s0536225) (DnD Class: Paladin 10 Rogue 3)
+ * @author Benjamin Strong (ID s0536225) (DnD Class: Paladin 15 Rouge 5)
  * 
  * @brief Assignment 5 single player mode
  * 
@@ -11,7 +11,7 @@
  * @details The final assignment for CIT1154 C01. This assignment will deal with pulling data from a save file and 
  * playing a game of battleship with a simple AI to place ships.
  * 
- * @lastupdate: 2026-12-08
+ * @lastupdate: 2026-12-09
  * @duedate:    2026-12-11
  *
  * 
@@ -20,11 +20,10 @@
  * 
  * DONE:
  * 
+ * KNOWN BUGS:
+ * There is a bug where sometimes the ships when being placed will place over each other, this has happened maybe 3 times to me
+ * 
  * FOR LATER:
- * have a meaningful way to load in the shots.txt, I could show to the user Shots taken:
- * A1
- * A2 and so on
- * Make a function to swap the first digits back to their corresponding letters 
  * 
  ***********************************************************************************************************************************************/
 

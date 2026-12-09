@@ -231,13 +231,9 @@ public:
 	 * @return true if a hit was successful 
 	 * @details Claude helped me figure out how to get the array in board to Player by reference
 	 */
-	bool checkShot(std::string (&b)[11][11]);
+	bool checkShot(std::string (&b)[11][11], bool& alShot);
 
 	
-	///**
-	// * @brief load ships from the load.txt file
-	// */
-	//void loadShips();
 
 	/**
 	 * @brief ask if the user wants to save the shots done
@@ -283,13 +279,27 @@ public:
 	 */
 	void increaseShipsFloating();
 
+	/**
+	 * @brief A function to house the high score functions
+	 * @see calHS()
+	 * @see addHSToFile()
+	 * @see getHSFromFile()
+	 * @see displayHighScore()
+	 */
 	void highScore();
 
+	/**
+	 * @brief How many hits it takes to sink a ship once it is hit
+	 */
 	void increaseShipHitCounters();
 
+	/**
+	 * @brief Calculate the highscore for the current game
+	 * @details take the hits which will be 17
+	 */
 	void calHS();
 	void getHSFromFile(); 
-	void addHSToFile() ; 
+	void addHSToFile() const; 
 	void displayHighScore() const; 
 	void sortHighScores() ;
 	void displayHighScoresVector() const;

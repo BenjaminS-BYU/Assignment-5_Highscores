@@ -3,10 +3,6 @@
 #include <iostream> // cout and cin 
 #include <fstream> // for files
 #include <windows.h> // for colors! Claude helped me find this, only works on windows 
-#include <cmath>
-#include <chrono>
-#include <iomanip>
-#include <ctime>
 
 
 /// Player functions
@@ -91,38 +87,9 @@ void Player::popShip() {
 
 
 void Player::quick() {
-	placeShipsRandom(); 
-	displayBoard();
-	std::string saveGameOrNot = "";
-	bool validInput = false;
-	do{
-		// A but here where if you start a new game immediately after finishing one some info gets lost
-		std::cout << "Would you like to start a new game(Y) or load from previous game shots from file(N)? : ";
-		std::getline(std::cin, saveGameOrNot);
-		for (char c : saveGameOrNot) {
-			if (toupper(c) != 'Y' && toupper(c) != 'N') {
-				validInput = false;
-				continue;
-			}
-			else if (toupper(c) == 'Y') {
-				validInput = true;
-				std::ofstream saveFile("shots.txt");
-				if (saveFile.fail()) { /// if we couldn't open, just return
-					std::cout << "Can't open file";
-					return;
-				}
-				saveFile.close();
-				return;
-			}
-			else if (toupper(c) == 'N') {
-				validInput = true;
-				return;
-			}
-		}
-		if (!validInput) {
-			std::cout << std::format("\n'{}' is invalid input.\n", saveGameOrNot);
-		}
-	} while (!validInput);
+	makeBoard();
+	placeShipsRandom();
+	displayBoard();	
 }
 
 void Player::removeShip(std::string name) {
@@ -149,18 +116,17 @@ void Player::turn() {
 
 void Player::shoot() {
 	// get shot info to set off to set hit 
-	bool goodCoor = false;
+	bool alreadyShot = false;
 	do {
 		std::cout << "\nChoose Row(A - J) and Column(1 - 10) to shoot (ex. A5): ";
-		goodCoor = coorIsGood();
-	} while (!goodCoor);
-	setIsHit(checkShot(playerBoard.board));
-	if (getIsHit()) { // if the hit is true 
+	} while (!coorIsGood());
+	setIsHit(checkShot(playerBoard.board, alreadyShot));
+	if (getIsHit() && !alreadyShot) { // if the hit is true 
 		increaseHits(); // increase player hits
 		setCurrentCoor(getCurrentCoor() + " - Hit"); // make the users input the coordinates to put in the shots.txt file
 		shotsTaken.push_back(getCurrentCoor());// add to the save vector 
 	}
-	else { // do the same for misses but add Miss
+	else if (!alreadyShot){ // do the same for misses but add Miss
 		increaseMisses();
 		setCurrentCoor(getCurrentCoor() + " - Miss");
 		shotsTaken.push_back(getCurrentCoor());
@@ -273,7 +239,7 @@ bool Player::charToRowNumPlayer(char row, int& numRow) {
 	return true; /// return true
 }
 
-bool Player::checkShot(std::string(&b)[11][11]) {
+bool Player::checkShot(std::string(&b)[11][11], bool& alShot) {
 	int size = playerBoard.getBoardSize();
 	for (int boardRow = 0; boardRow < size; boardRow++) {
 		for (int boardCol = 0; boardCol < size; boardCol++) {
@@ -293,12 +259,15 @@ bool Player::checkShot(std::string(&b)[11][11]) {
 					else {
 						if (c == '-') {
 							std::cout << "\nAlready Hit here\n";
-							decHits();
+							decCounter();
+							alShot = true;
 							return true;
 						}
 						else {
 							if (c == '*') {
 								std::cout << "\nAlready Shot here\n";
+								decCounter();
+								alShot = true;
 							}
 							return false;
 						}
@@ -324,32 +293,6 @@ int Player::getShotCol() const {
 	return shotCol;
 }
 
-//void Player::loadShips() {
-//	std::ifstream loadFile("load.txt");
-//	if (loadFile.fail()) {
-//		std::cout << "\nInput file could not open\n";
-//		return;
-//	}
-//	while (!loadFile.eof()) { /// while it isn't the end of the file
-//		for (int i = 0; i < board.getBoardSize(); i++) { /// iterate over its rows
-//			for (int j = 0; j < board.getBoardSize(); j++) { /// Its columns
-//				std::string line, addElement; /// make line and addElement strings
-//				getline(loadFile, line); /// iterate over line's chars
-//				for (char c : line) {
-//					addElement += c;
-//					if (addElement.size() == 3) {
-//						board.board[i][j] = addElement; /// add the three values to the grid ex. " 1 " with spaces as two elements 
-//						j++; /// move to the next column
-//						addElement = ""; /// empty out the element
-//						continue;
-//					}
-//				}
-//			}
-//		}
-//
-//	}
-//	loadFile.close();
-//}
 
 bool Player::saveShotsAsk() {
 	std::string saveShots; //a string to parse through that the user types
@@ -400,12 +343,23 @@ void Player::saveShots() {
 }
 
 void Player::displayShots() {
-	setColor(14); std::cout << std::format("\nTotal Shots = {}\n", getShotsTakenCounter());
-	setColor(10); std::cout << std::format("Hits        = {}\n", getHits());
-	setColor(12); std::cout << std::format("Misses      = {}\n\n", getMisses());
+	calHS();
+	setColor(14); std::cout << std::format("\nTotal Shots =  {}\n", getShotsTakenCounter());
+	setColor(10); std::cout << std::format(  "Hits        =  {}\n", getHits());
+	setColor(12); std::cout << std::format(  "Misses      =  {}\n", getMisses());
 	setColor(15);
+	std::cout << std::format(                "Accuracy    = %{}\n\n", currentHighScore/10);
 	for (int i = 0; i < shotsTaken.size(); i++) {
-		std::cout << "(" << shotsTaken.at(i) << ") ";
+		for (char c : shotsTaken.at(i)) {
+			if (c == 'M') {
+				setColor(12); std::cout << "(" << shotsTaken.at(i) << ") ";
+				setColor(15);
+			}
+			if (c == 't') {
+				setColor(10); std::cout << "(" << shotsTaken.at(i) << ") ";
+				setColor(15);
+			}
+		}
 	}
 	std::cout << std::endl;
 	return;
@@ -476,7 +430,9 @@ void Player::decCounter() {
 }
 
 void Player::decMisses() {
-	misses--;
+	if (misses > 0) {
+		misses--;
+	}
 	return;
 }
 
@@ -539,10 +495,7 @@ void Player::sortHighScores() {
 	return;
 }
 
-void Player::addHSToFile(){
-	//// Get current time
-	//auto now = std::chrono::system_clock::now();
-	//std::time_t now_time = std::chrono::system_clock::to_time_t(now);
+void Player::addHSToFile() const{
 	std::ofstream saveFile("highScores.txt", std::ios::app);
 	if (saveFile.fail()) { /// if we couldn't open, just return
 		std::cout << "Can't open file";
