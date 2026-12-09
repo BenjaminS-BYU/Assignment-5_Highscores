@@ -65,4 +65,6 @@ public:
 
 	void seeHS();
 
+	void askToSeeHS();
+
 };

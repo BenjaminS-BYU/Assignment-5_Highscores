@@ -39,7 +39,28 @@ void Battleship::endState() {
 	std::string i = "";
 	std::cout << "\nPress enter to see the leader board...\n";
 	std::getline(std::cin, i);
-	seeHS();
+	player1.displayHighScoresVector();
+	askToSeeHS();
+	return;
+}
+
+void Battleship::askToSeeHS() {
+	bool go = false;
+	do {
+		std::string cString = "";
+		std::cout << "\nWould you like to see the High Score's info? (Y/N): ";
+		getline(std::cin, cString);
+		if (cString == "Y" || cString == "y") {
+			seeHS();
+		}
+		else if (cString == "N" || cString == "n"){
+			break;
+		}
+		else {
+			std::cout << "\nNot a valid Input\n";
+			go = true;
+		}
+	} while (go == true);
 	return;
 }
 
