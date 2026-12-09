@@ -1,6 +1,7 @@
 #include "Board.h" // Includes string
 #include <iostream> // cout and such
 #include <format> // to make cout easier to write 
+#include <windows.h> // for colors! Claude helped me find this, only works on windows 
 
 /// Board functions
 
@@ -21,14 +22,29 @@ void Board::makeEmptyBoard(std::string boardChar) {
 	return;
 }
 
-const void Board::drawBoard() const {
+void Board::drawBoard() {
 	for (int i = 0; i < size; i++) { /// rows
 		for (int j = 0; j < size; j++) { /// columns 
-			std::cout << board[i][j]; /// show the screen what's there
+			if (board[i][j] == " B " && j != 0) {
+				setColor(10); std::cout << board[i][j];
+				setColor(15);
+			}
+			else if (board[i][j] == " X ") {
+				setColor(12); std::cout << board[i][j];
+				setColor(15);
+			}
+			else {
+				std::cout << board[i][j]; /// show the screen what's there
+			}
 		}
 		std::cout << std::endl; /// format new line
 	}
 	return;
+}
+
+void Board::setColor(int color) {
+	// again Claude helped me with making this color function
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
 

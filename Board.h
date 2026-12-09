@@ -57,6 +57,8 @@ public:
 	 */
 	bool getShipOOB() const;
 
+	void setColor(int color);
+
 
 
 	// Mutators
@@ -109,7 +111,7 @@ public:
 	/**
 	 * @brief Cout the board made
 	 */
-	const void drawBoard() const;
+	void drawBoard();
 
 	/**
 	 * @brief Check to see if the info given can place a ship
