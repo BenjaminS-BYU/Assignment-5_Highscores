@@ -10,6 +10,7 @@ void Battleship::runGame() {
 		emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
 		player1.getAllShips();
 		while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
+			std::cout << format("\nCurrently Playing: {}\n", player1.getName());
 			emptyBoard.drawBoard(); // show the empty board for shooting
 			player1.turn(); // have the player shoot
 			// set that shot on the board

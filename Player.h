@@ -303,4 +303,5 @@ public:
 	void displayHighScore() const; 
 	void sortHighScores() ;
 	void displayHighScoresVector() const;
+	void changeName();
 	};

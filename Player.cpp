@@ -87,6 +87,7 @@ void Player::popShip() {
 
 
 void Player::quick() {
+	changeName();
 	makeBoard();
 	placeShipsRandom();
 	displayBoard();	
@@ -131,6 +132,14 @@ void Player::shoot() {
 		setCurrentCoor(getCurrentCoor() + " - Miss");
 		shotsTaken.push_back(getCurrentCoor());
 	}
+	return;
+}
+
+void Player::changeName() {
+	std::string n = "Player";
+	std::cout << "Enter a name: ";
+	getline(std::cin, n);
+	setName(n);
 	return;
 }
 
@@ -328,6 +337,7 @@ void Player::saveShots() {
 		return;
 	}
 	// save to the file the total shots followed by shots taken if they are hit or miss
+	saveFile << std::format("{}\n", getName());
 	saveFile << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
 	saveFile << std::format("Hits        = '{}'\n", getHits());
 	saveFile << std::format("Misses      = '{}'\n\n", getMisses());
