@@ -337,10 +337,11 @@ void Player::saveShots() {
 		return;
 	}
 	// save to the file the total shots followed by shots taken if they are hit or miss
-	saveFile << std::format("Player      = '{}'\n", getName());
-	saveFile << std::format("Total Shots = '{}'\n", getShotsTakenCounter());
-	saveFile << std::format("Hits        = '{}'\n", getHits());
-	saveFile << std::format("Misses      = '{}'\n\n", getMisses());
+	saveFile << std::format(".Player = '{}'\n", getName());
+	saveFile << std::format(".Shots  = '{}'\n", getShotsTakenCounter());
+	saveFile << std::format(".Hits   = '{}'\n", getHits());
+	saveFile << std::format(".Misses = '{}'\n", getMisses());
+	saveFile << std::format(".Score  = '{}'\n\n", getCurrentHighScore());
 	// save to file
 	for (int i = 0; i < shotsTaken.size(); i++) {
 		saveFile << shotsTaken.at(i);
@@ -352,13 +353,17 @@ void Player::saveShots() {
 	return;
 }
 
+int Player::getCurrentHighScore() const {
+	return currentHighScore;
+}
+
 void Player::displayShots() {
 	calHS();
 	setColor(14); std::cout << std::format("\nTotal Shots =  {}\n", getShotsTakenCounter());
 	setColor(10); std::cout << std::format(  "Hits        =  {}\n", getHits());
 	setColor(12); std::cout << std::format(  "Misses      =  {}\n", getMisses());
 	setColor(15);
-	std::cout << std::format(                "Accuracy    = %{}\n\n", currentHighScore/10);
+	std::cout << std::format(                "Accuracy    = {}%\n\n", currentHighScore/10);
 	for (int i = 0; i < shotsTaken.size(); i++) {
 		for (char c : shotsTaken.at(i)) {
 			if (c == 'M') {

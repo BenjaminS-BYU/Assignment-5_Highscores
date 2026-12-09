@@ -107,6 +107,7 @@ public:
 	int getNumOfShipsFloating() const;
 
 	std::string getName() const;
+	int getCurrentHighScore() const;
 
 
 

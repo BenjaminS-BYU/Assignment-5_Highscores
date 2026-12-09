@@ -10,8 +10,8 @@ void Battleship::runGame() {
 		emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
 		player1.getAllShips();
 		while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
-			std::cout << format("\nCurrently Playing: {}\n", player1.getName());
 			emptyBoard.drawBoard(); // show the empty board for shooting
+			std::cout << format("\nCurrently Playing: {}\n", player1.getName());
 			player1.turn(); // have the player shoot
 			// set that shot on the board
 			emptyBoard.setHit(player1.getShotRow(), player1.getShotCol(), player1.getIsHit());
@@ -36,9 +36,28 @@ void Battleship::endState() {
 		player1.saveShots();
 	}
 	saveBoard(); // after everything, save the board that was used to show shots
+	seeHS();
 	return;
 }
 
+void Battleship::seeHS() {
+	std::ifstream outputFile("shots.txt");
+	if (outputFile.fail()) { /// if we couldn't open, just return
+		std::cout << "Can't open file";
+		return;
+	}
+	while (!outputFile.eof()) {
+		std::string line = "";
+		getline(outputFile, line);
+		for (char c : line) {
+			if (c == '.') {
+				std::cout << line << std::endl;
+				continue;
+			}
+		}
+	}
+	return;
+}
 
 bool Battleship::getRunning() const {
 	return running;

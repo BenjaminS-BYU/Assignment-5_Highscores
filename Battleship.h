@@ -63,4 +63,6 @@ public:
 	 */
 	void saveBoard();
 
+	void seeHS();
+
 };
