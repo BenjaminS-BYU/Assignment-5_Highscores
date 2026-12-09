@@ -337,8 +337,8 @@ void Player::saveShots() {
 		return;
 	}
 	// save to the file the total shots followed by shots taken if they are hit or miss
-	saveFile << std::format("{}\n", getName());
-	saveFile << std::format("\nTotal Shots = '{}'\n", getShotsTakenCounter());
+	saveFile << std::format("Player      = '{}'\n", getName());
+	saveFile << std::format("Total Shots = '{}'\n", getShotsTakenCounter());
 	saveFile << std::format("Hits        = '{}'\n", getHits());
 	saveFile << std::format("Misses      = '{}'\n\n", getMisses());
 	// save to file
@@ -527,14 +527,16 @@ void Player::displayHighScoresVector() const {
 		std::cout << "\nNo high scores recorded\n";
 		return;
 	}
-	if (highScoresVector.size() < 10) {
+	else if (highScoresVector.size() < 10) {
 		for (int i = 0; i < highScoresVector.size(); i++) { // Show only 10 of the best scores
 			std::cout << i + 1 << ": " << (highScoresVector.at(i) / 10) << "%" << std::endl;
 		}
 	}
-	std::cout << "\nTop Ten scores:\n";
-	for (int i = 0; i < 10; i++) { // Show only 10 of the best scores
-		std::cout << i + 1 << ": " << (highScoresVector.at(i)/10) << "%" << std::endl;
+	else {
+		std::cout << "\nTop Ten scores:\n";
+		for (int i = 0; i < 10; i++) { // Show only 10 of the best scores
+			std::cout << i + 1 << ": " << (highScoresVector.at(i) / 10) << "%" << std::endl;
+		}
 	}
 	return;
 }
