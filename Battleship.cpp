@@ -36,9 +36,9 @@ void Battleship::endState() {
 		player1.saveShots();
 	}
 	saveBoard(); // after everything, save the board that was used to show shots
+	std::string i = "";
 	std::cout << "\nPress enter to see the leader board...\n";
-	std::cin;
-	std::cin.clear();
+	std::getline(std::cin, i);
 	seeHS();
 	return;
 }
@@ -64,8 +64,8 @@ void Battleship::seeHS() {
 				}
 				continue;
 			}
-			std::cout << std::endl;
 		}
+		std::cout << std::endl;
 	}
 	outputFile.close();
 	return;

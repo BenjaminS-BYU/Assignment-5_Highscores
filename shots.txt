@@ -1,0 +1,23 @@
+.Benjamin
+.Shots  = '17'
+.Hits   = '17'
+.Misses = '0'
+.Score  = '1000'
+
+C6 - Hit
+C7 - Hit
+D2 - Hit
+D3 - Hit
+D4 - Hit
+D5 - Hit
+D6 - Hit
+D9 - Hit
+E9 - Hit
+F9 - Hit
+H7 - Hit
+H8 - Hit
+H9 - Hit
+H10 - Hit
+J7 - Hit
+J8 - Hit
+J9 - Hit
