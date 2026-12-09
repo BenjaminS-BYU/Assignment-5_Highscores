@@ -36,26 +36,38 @@ void Battleship::endState() {
 		player1.saveShots();
 	}
 	saveBoard(); // after everything, save the board that was used to show shots
+	std::cout << "\nPress enter to see the leader board...\n";
+	std::cin;
+	std::cin.clear();
 	seeHS();
 	return;
 }
 
 void Battleship::seeHS() {
+	clearScreen();
 	std::ifstream outputFile("shots.txt");
 	if (outputFile.fail()) { /// if we couldn't open, just return
 		std::cout << "Can't open file";
 		return;
 	}
 	while (!outputFile.eof()) {
-		std::string line = "";
-		getline(outputFile, line);
-		for (char c : line) {
-			if (c == '.') {
-				std::cout << line << std::endl;
+		for (int i = 0; i < 5; i++) {
+			std::string line = "";
+			getline(outputFile, line);
+			for (char c : line) {
+				if (c == '.') {
+					if (!line.empty()) {
+						line.erase(0, 1); // Start at index 0, remove 1 character
+					}
+					std::cout << line << std::endl;
+					continue;
+				}
 				continue;
 			}
+			std::cout << std::endl;
 		}
 	}
+	outputFile.close();
 	return;
 }
 

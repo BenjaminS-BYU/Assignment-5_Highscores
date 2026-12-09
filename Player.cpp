@@ -306,7 +306,6 @@ int Player::getShotCol() const {
 bool Player::saveShotsAsk() {
 	std::string saveShots; //a string to parse through that the user types
 	bool validInput = true;
-	displayShots();
 	do {
 		std::cout << "\nWould you like to save your shots? (Y/N): ";
 		std::getline(std::cin, saveShots);
@@ -337,7 +336,7 @@ void Player::saveShots() {
 		return;
 	}
 	// save to the file the total shots followed by shots taken if they are hit or miss
-	saveFile << std::format(".Player = '{}'\n", getName());
+	saveFile << std::format(".{}\n", getName());
 	saveFile << std::format(".Shots  = '{}'\n", getShotsTakenCounter());
 	saveFile << std::format(".Hits   = '{}'\n", getHits());
 	saveFile << std::format(".Misses = '{}'\n", getMisses());
@@ -522,8 +521,6 @@ void Player::addHSToFile() const{
 }
 void Player::displayHighScore() const{
 	std::cout << std::format("\nYou shot with {}% accuracy", currentHighScore/10);
-	std::cout << "\nPrevious High scores:\n";
-	displayHighScoresVector();
 	return;
 }
 
