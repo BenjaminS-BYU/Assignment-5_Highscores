@@ -47,7 +47,7 @@ private:
 	std::vector<Ship> playerShips = { carrier, battleship, cruiser, submarine, destroyer };
 	std::vector<std::string> shotsTaken = {};
 	std::vector<int> highScoresVector = {};
-
+	std::vector<std::string> playerNames = {};
 public:
 	
 	/* Player ctor */
