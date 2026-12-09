@@ -146,9 +146,6 @@ bool Board::isSpotGood(int boardRow, int boardCol) {
 			setDigitHere(true);
 			return false;
 		} /// else if its just ' * ' then continue
-		else {
-			continue;
-		}
 	}
 	return true;
 }

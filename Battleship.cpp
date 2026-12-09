@@ -51,21 +51,24 @@ void Battleship::seeHS() {
 		return;
 	}
 	while (!outputFile.eof()) {
-		for (int i = 0; i < 5; i++) {
 			std::string line = "";
 			getline(outputFile, line);
 			for (char c : line) {
-				if (c == '.') {
+			if (c == ':') {
 					if (!line.empty()) {
-						line.erase(0, 1); // Start at index 0, remove 1 character
+					line.erase(0, 1); // Start at index 0, remove 1 character for the '.'
 					}
+				std::cout << std::endl;
 					std::cout << line << std::endl;
-					continue;
+			}
+			else if (c == '.') {
+				if (!line.empty()) {
+					line.erase(0, 1); // Start at index 0, remove 1 character for the '.'
 				}
+				std::cout << line << std::endl;
 				continue;
 			}
 		}
-		std::cout << std::endl;
 	}
 	outputFile.close();
 	return;
