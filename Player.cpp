@@ -511,7 +511,7 @@ void Player::calHS() {
 	if (shotsTakenCounter == 0) {
 		return;
 	}
-	currentHighScore = ((hits * 1000) / shotsTakenCounter); // 17 hits * 1000 = 17000/17 = 1000 = 100% accuracy 
+	currentHighScore = ((hits * 1000) / shotsTakenCounter); // 17 hits * 1000 = 17000/17 = 1000 = 100% accuracy do this to avoid decimals 
 	// 17*1000 = 17000/83 = 204 accuracy, worst
 	return;
 }
@@ -564,6 +564,12 @@ void Player::displayHighScoresVector() const {
 		std::cout << "\nNo high scores recorded\n";
 		return;
 	}
+	if (highScoresVector.size() < 10) {
+		for (int i = 0; i < highScoresVector.size(); i++) { // Show only 10 of the best scores
+			std::cout << i + 1 << ": " << (highScoresVector.at(i) / 10) << "%" << std::endl;
+		}
+	}
+	std::cout << "\nTop Ten scores:\n";
 	for (int i = 0; i < 10; i++) { // Show only 10 of the best scores
 		std::cout << i + 1 << ": " << (highScoresVector.at(i)/10) << "%" << std::endl;
 	}
