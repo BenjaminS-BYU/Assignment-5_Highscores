@@ -1,5 +1,5 @@
 #pragma once
-#include "Player.h" // Includes: "Board.h"(Includes string), "Ship.h"(Includes string), and <vector> 
+#include "Player.h" // Includes: "Board.h"(Includes "Ship.h"(Includes string, random)), and vector
 
 /**
  * @brief A Battleship class to house all the processes and states of a 

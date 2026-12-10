@@ -1,6 +1,5 @@
 #pragma once
-#include <string>
-#include "Ship.h"
+#include "Ship.h" // Includes string, random
 class Board {
 private:
 	
@@ -10,6 +9,11 @@ private:
 	bool shipOutOfBounds = false;
 	std::string boardChar = "";
 	std::string alpha[11] = { "   ", " A ", " B ", " C ", " D ", " E ", " F ", " G ", " H ", " I ", " J " }; /// initalize the row of letters with spaces and an empty space for the top left corrner
+
+	/**
+	 * @brief For the board to move over a column
+	 */
+	void increaseBoardCol();
 
 public:
 	/**
@@ -140,6 +144,6 @@ public:
 	 */
 	void zeroBoardRC();
 
-	void increaseBoardCol();
+	
 
 };

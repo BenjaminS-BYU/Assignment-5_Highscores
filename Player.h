@@ -1,6 +1,5 @@
 #pragma once
-#include "Board.h" // Includes String
-#include "Ship.h" // Includes string
+#include "Board.h" // Includes "Ship.h"(Includes string, random)
 #include <vector> 
 
 
