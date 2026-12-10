@@ -31,7 +31,7 @@ int Player::getNumOfShipsFloating() const{
 }
 
 
-void Player::numOfShipsStartDown() {
+void Player::numOfShipsFloatingDown() {
 	numOfShipsFloating--;
 }
 
@@ -303,11 +303,11 @@ int Player::getShotCol() const {
 }
 
 
-bool Player::saveShotsAsk() {
+bool Player::saveGameAsk() {
 	std::string saveShots; //a string to parse through that the user types
 	bool validInput = true;
 	do {
-		std::cout << "\nWould you like to save your shots? (Y/N): ";
+		std::cout << "\nWould you like to save your game? (Y/N): ";
 		std::getline(std::cin, saveShots);
 		for (char c : saveShots) {
 			if (toupper(c) != 'Y' && toupper(c) != 'N') {
@@ -409,7 +409,7 @@ void Player::hitShip(const int c) {
 				std::cout << "\x1B[2J\x1B[H"; 
 				std::cout << "\n" << ship.getName() << " Has sunk in " << ship.getHitToSink() + 1 << " shots!\n";
 				ship.setIsFloating(false); // Sink the ship
-				numOfShipsStartDown();
+				numOfShipsFloatingDown(); // once ship is sunk, decrease the 
 				removeShip(ship.getName());// Take it out of player ships vector 
 				getAllShips("name");
 			}
@@ -458,7 +458,6 @@ void Player::increaseShipsFloating() {
 }
 
 void Player::highScore() {
-	std::cout << std::format("\nSunk the ships in {} shots with {} hits and {} misses\n", getShotsTakenCounter(), getHits(), getMisses());
 	calHS();
 	addHSToFile(); // add the current highscore to the file
 	getHSFromFile(); // take all the scores from the file to the vector

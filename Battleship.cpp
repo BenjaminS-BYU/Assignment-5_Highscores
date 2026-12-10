@@ -23,8 +23,8 @@ void Battleship::runGame() {
 
 void Battleship::endState() {
 	clearScreen();
+	std::cout << std::format("\nSunk the ships in {} shots with {} hits and {} misses\n", player1.getShotsTakenCounter(), player1.getHits(), player1.getMisses());
 	emptyBoard.drawBoard();
-	player1.highScore();
 	if (player1.getPlayerShipsSize() == 0) { // if there are no ships
 		std::cout << "\nYou have Sunk all the ships!\n";
 	}
@@ -32,7 +32,8 @@ void Battleship::endState() {
 		// I assert this wont happen because there isn't a way to get out of shooting till ships are gone
 		player1.getAllShips(); // show how many ships are left
 	}
-	if (player1.saveShotsAsk()) { // ask if the user wants to save the shots taken
+	if (player1.saveGameAsk()) { // ask if the user wants to save the shots taken
+		player1.highScore();
 		player1.saveShots();
 	}
 	saveBoard(); // after everything, save the board that was used to show shots
