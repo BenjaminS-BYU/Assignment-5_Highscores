@@ -12,7 +12,7 @@ private:
 	std::string currentCoor = ""; // The coordinate of the hit saved as a string to just show to the user later
 
 	//Ints
-	int numOfShipsFloating = 0;
+	int numOfShipsFloating = 0; // keep track of how many ship's are floating or on the board
 	int shipsPlaced = 0; // how many ships are placed 
 	int shotRow = 0; // the row of the shot
 	int shotCol = 0; // the column of the shot
