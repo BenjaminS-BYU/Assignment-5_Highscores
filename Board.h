@@ -1,14 +1,14 @@
 #pragma once
-#include "Ship.h" // Includes string, random
-#include "functions.h"
+#include "Ship.h" // Includes: string
+#include "functions.h" //Includes: <windows.h>
 class Board {
 private:
 	
-	int size = 11, boardCol = 0, boardRow = 0;
-	int shipsPlaced = 0;
-	bool digitHere = false;
-	bool shipOutOfBounds = false;
-	std::string boardChar = "";
+	int size = 11, boardCol = 0, boardRow = 0; // the size of the board and the current column/row
+	int shipsPlaced = 0; // Keeps track if all the ships are placed
+	bool digitHere = false; // keeps track it there is a digit
+	bool shipOutOfBounds = false; // Keeps track of ships out of bounds
+	std::string boardChar = ""; //The char to fill the board with 
 	std::string alpha[11] = { "   ", " A ", " B ", " C ", " D ", " E ", " F ", " G ", " H ", " I ", " J " }; /// initalize the row of letters with spaces and an empty space for the top left corrner
 
 	
@@ -27,6 +27,7 @@ public:
 		/**
 	 * @brief getter for the board row
 	 * @return int for the board row
+	 * 
 	 * @details This is nice to have so that when I need to access the boards row
 	 * and column I can set it to the values then access them for quick access
 	 * @see getBoardCol()
@@ -137,11 +138,10 @@ public:
 	void verticalAlignment(Ship& curShip);
 
 	/**
-	 * @brief Make the board row and column 0
+	 * @brief Make the board row and column both 0
 	 */
 	void zeroBoardRC();
 
-	
 	/**
 	 * @brief For the board to move over a column
 	 */

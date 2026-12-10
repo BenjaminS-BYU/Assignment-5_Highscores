@@ -20,12 +20,13 @@
  * FOR NEXT TIME:
  * I think I would make either a file class or struct that would deal with all the saving and loading in this program, also maybe a random class
  * so I could use it on multiple classes
+ * Use a dictionary or I guess HashMap to keep track of the leaderboard to better organize it.
  * 
  ***********************************************************************************************************************************************/
 
  /************************************************************** start of main.cpp *************************************************************/
-#include "Battleship.h" // Includes: "Player.h" which includes ("Board.h"(Includes string), "Ship.h"(Includes string), and <vector>)
-#include "functions.h" // No includes 
+#include "Battleship.h" // Includes: "Player.h"(Includes: "Board.h"(Includes: "Ship.h"(Includes: string), "functions.h"(Includes: <windows.h>)) and <vector>)
+#include "functions.h" // Includes: <windows.h>
 int main() {
 	do {
 		Battleship game; /// create an instance of a battleship game 

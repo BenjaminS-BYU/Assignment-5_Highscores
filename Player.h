@@ -1,5 +1,5 @@
 #pragma once
-#include "Board.h" // Includes "Ship.h"(Includes <string>)
+#include "Board.h" // Includes: "Ship.h"(Includes <string>), include "functions.h"(Includes: <windows.h>)
 #include <vector> 
 
 /**
