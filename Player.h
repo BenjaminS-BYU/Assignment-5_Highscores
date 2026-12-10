@@ -103,11 +103,6 @@ public:
 	 * @return the amount of misses
 	 */
 	int getMisses() const;
-	///**
-	//* @brief just get how many ships are left in the vector 
-	//* @return the number of ships still floating
-	//*/
-	//int getNumOfShipsFloating() const;
 
 	/**
 	 * @brief Getter for the player name
@@ -147,8 +142,6 @@ public:
 	 */
 	void setIsHit(bool hitStatus);
 
-	
-
 	/**
 	 * @brief Setter for name
 	 * @param n the string to change the player's name to
@@ -156,13 +149,6 @@ public:
 	void setName(std::string n);
 
 	
-
-
-	/**
-	 * @brief decrement numOfShipsFloating
-	 * @details used to keep track of how many ships are left floating
-	 */
-	//void numOfShipsFloatingDown();
 	
 	/**
 	 * @brief Removes a ship at the ship index given
@@ -175,8 +161,10 @@ public:
 	 * @param name the string of the ship's name to remove
 	 */
 	void removeShip(std::string name);
-
-
+	/**
+	 * @brief Increase the numOfShipsFloating member
+	 */
+	void increaseShipsFloating();
 
 
 	/**
@@ -188,8 +176,6 @@ public:
 	 * @brief increase the counter of shots by 1
 	 */
 	void counterUp();
-
-	
 
 	/**
 	 * @brief make a board for the player with " . " as the board's char
@@ -207,16 +193,10 @@ public:
 	 */
 	void getAllShips(std::string c = "") const;
 
-	
-
-
 	/**
 	 * @brief a quick way to start a game with player's board made, ask for a new name and place the ship's down randomly  
 	 */
 	void quick();
-
-
-	
 
 	/**
 	 * @brief houses the options for a player's turn
@@ -257,8 +237,6 @@ public:
 	 */
 	bool checkShot(std::string (&b)[11][11], bool& alShot);
 
-	
-
 	/**
 	 * @brief ask if the user wants to save the shots of this game
 	 * @return true if yes
@@ -275,16 +253,15 @@ public:
 	 * @param c the int given to determine which ship was hit (1 on the board means Currier)
 	 */
 	void hitShip(const int c);
-
 	
 
 	/**
-	 * @brief increase the total hits by a player
+	 * @brief increase the total hits by a player by 1
 	 */
 	void increaseHits();
 
 	/**
-	 * @brief Decrease the counter if we are out of sync
+	 * @brief Decrease the counter by 1
 	 */
 	void decCounter();
 
@@ -298,10 +275,7 @@ public:
 	 */
 	void placeShipsRandom();
 
-	/**
-	 * @brief Increase the numOfShipsFloating member
-	 */
-	void increaseShipsFloating();
+	
 
 	/**
 	 * @brief A function to house the high score functions
@@ -313,7 +287,7 @@ public:
 	void highScore();
 
 	/**
-	 * @brief How many hits it takes to sink a ship once it is hit
+	 * @brief How many hits it takes to sink a ship once it is hit by 1
 	 */
 	void increaseShipHitCounters();
 
@@ -346,7 +320,7 @@ public:
 	void sortHighScores();
 
 	/**
-	 * @brief Outputs the vector holding the high scores
+	 * @brief Outputs the vector holding all the high scores
 	 */
 	void displayHighScoresVector() const;
 

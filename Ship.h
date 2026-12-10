@@ -17,11 +17,11 @@ private:
 	int colNum = 0, rowNum = 0; // its starting row and col
 	int amountOfHits = 0, pieceNum = 0; // save it's hits, and the number it is set down with 
 	bool isFloating = false; // keep track if the ship is sunk or not
-	int alignNum = 0;
-	int shipPieceCounter = 0, endRowSpot = 0;
-	bool rowIsChecked = false, colIsChecked = false;
-	int hitToSink = 0;
-	bool isHit = false;
+	int alignNum = 0; // 1 for horizontal, 2 for vertical
+	int shipPieceCounter = 0, endRowSpot = 0; // counter for how many ship piece's are placed and the end spot placed
+	bool rowIsChecked = false, colIsChecked = false; // to keep track if the ship's placement on the board has been checked
+	int hitToSink = 0; //keep track of how many hits it takes to sink a ship
+	bool isHit = false; // keep track if the ship has been hit
 
 public:
 	/**
@@ -67,13 +67,44 @@ public:
 	 */
 	int getPieceNum() const;
 
+	/**
+	 * @brief get the alignment number
+	 */
 	int getAlignNum() const;
+
+	/**
+	 * @brief Get the counter for how many piece's of a ship has been placed
+	 */
 	int getShipPieceCounter() const;
+
+	/**
+	 * @brief get the end of a ship
+	 */
 	int getEndRowSpot() const;
+
+	/**
+	 * @brief Get the bool for row is checked
+	 */
 	bool getRowIsChecked() const;
+
+	/**
+	 * @brief Get the bool for col is checked
+	 */
 	bool getColIsChecked() const;
+
+	/**
+	 * @brief getter for if the ship was placed
+	 */
 	bool getIsFloating() const;
+
+	/**
+	 * @brief getter for the counter of how many hits it takes to sink a ship
+	 */
 	int getHitToSink() const;
+
+	/**
+	 * @brief Getter for if a ship is hit
+	 */
 	bool getIsHitShip() const;
 
 
@@ -93,24 +124,69 @@ public:
 	 */
 	void setColNum(int col);
 
+	/**
+	 * @brief Set the alignNum with an int
+	 * @param aN the alignNum to set it to
+	 */
 	void setAlignNum(int aN);
+
+	/**
+	 * @brief Set the end spot for a ship
+	 * @param the end spot int to set it to
+	 */
 	void setEndRowSpot(int endSpot);
+	/**
+	 * @brief set the rowIsChecked 
+	 * @param the bool to set it to
+	 */
 	void setRowIsChecked(bool set);
+	/**
+	 * @brief set colIsChecked
+	 * @param set the bool to set it to
+	 */
 	void setColIsChecked(bool set);
+	/**
+	 * @brief set the ShipPieceCounter
+	 * @param set the int to set it to
+	 */
 	void setShipPieceCounter(int set);
+	/**
+	 * @brief set the isFloating
+	 * @param set the bool to set it to
+	 */
 	void setIsFloating(bool set);
+	/**
+	 * @brief set isShipHit 
+	 * @param set the bool to set it to
+	 */
 	void setIsHitShip(bool set);
 
-	
+	/**
+	 * @brief increase the shipRowEnd by 1
+	 */
+	void increaseShipRowEnd();
+	/**
+	 * @brief increase the shipPieceCounter by 1
+	 */
+	void increaseShipPieceCounter();
+	/**
+	 * @brief increase the hitToSinkCounter by 1
+	 */
+	void increaseHitToSinkCounter();
 
 
 
-
+	/**
+	 * @brief a random generator to set the alignNum, rowNum and colNum to random ints
+	 */
 	void setRandomPlacement();
 	/**
 	 * @brief a quick iterator for the ships row
 	 */
 	void nextRow();
+	/**
+	 * @brief Go over a col by 1
+	 */
 	void nextCol();
 
 
@@ -119,10 +195,12 @@ public:
 	  */
 	void increaseHits();
 
+	/**
+	 * @brief get a rand number
+	 * @param amount the limit to the random number gen
+	 */
 	int randNum(int amount);
 
-	void increaseShipRowEnd();
-	void increaseShipPieceCounter();
-	void increaseHitToSinkCounter();
+	
 	
 };
