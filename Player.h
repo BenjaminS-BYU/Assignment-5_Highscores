@@ -10,7 +10,7 @@ class Player {
 private:
 	//Strings
 	std::string name = ""; //Players name
-	std::string currentCoor = ""; // The coordinate of the hit 
+	std::string currentCoor = ""; // The coordinate of the hit saved as a string to just show to the user later
 
 	//Ints
 	int numOfShipsFloating = 0; // How many ships the player start
@@ -105,7 +105,14 @@ public:
 	*/
 	int getNumOfShipsFloating() const;
 
+	/**
+	 * @brief Getter for the play name
+	 */
 	std::string getName() const;
+
+	/**
+	 * @brief getter for the currentHighScore  
+	 */
 	int getCurrentHighScore() const;
 
 
@@ -134,8 +141,14 @@ public:
 	 */
 	void setIsHit(bool hitStatus);
 
+	/**
+	 * @brief A color setter for text 
+	 */
 	void setColor(int color);
 
+	/**
+	 * @brief Setter for name
+	 */
 	void setName(std::string n);
 
 	
@@ -263,10 +276,14 @@ public:
 	 */
 	void increaseHits();
 
-	void decHits();
+	/**
+	 * @brief Decrease the counter if we are out of sync
+	 */
 	void decCounter();
-	void decMisses();
 
+	/**
+	 * @brief displays the current shots taken, hits, misses, accuracy 
+	 */
 	void displayShots();
 	
 	/**
@@ -295,13 +312,39 @@ public:
 
 	/**
 	 * @brief Calculate the highscore for the current game
-	 * @details take the hits which will be 17
+	 * @details take the hits which will be 17*1000 so we don't need decimals and divide 
+	 * that by the total amount of shots taken, This way we can calculate the 
+	 * accuracy of the player's shots. This will be the highscore 
 	 */
 	void calHS();
+
+	/**
+	 * @brief Get all the previous saved high scores
+	 */
 	void getHSFromFile(); 
+
+	/**
+	 * @brief add the current games high score to the save file
+	 */
 	void addHSToFile() const; 
+
+	/**
+	 * @brief Tells the player what their accuracy is
+	 */
 	void displayHighScore() const; 
-	void sortHighScores() ;
+
+	/**
+	 * @brief take the vector that has all the highscores and sort it from highest to lowest 
+	 */
+	void sortHighScores();
+
+	/**
+	 * @brief Outputs the vector holding the high scores
+	 */
 	void displayHighScoresVector() const;
+
+	/**
+	 * @brief a simple function to change the player's name
+	 */
 	void changeName();
 	};

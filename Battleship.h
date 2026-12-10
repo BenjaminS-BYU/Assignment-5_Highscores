@@ -2,14 +2,13 @@
 #include "Player.h" // Includes: "Board.h"(Includes "Ship.h"(Includes string, random)), and vector
 
 /**
- * @brief A Battleship class to house all the processes and states of a 
- * game of battleship
+ * @brief A Battleship class to house all the processes and states of a game of battleship
  */
 class Battleship {
 private:
 	Player player1{"Player"}; // Player is initialized
-	bool running = true; // keeps track of the running state of the game
 	Board emptyBoard; // create an empty board to show to the user
+	bool running = true; // keeps track of the running state of the game
 
 public:
 
@@ -34,15 +33,14 @@ public:
 
 	/**
 	 * @brief The function that houses the state of play, this will check if running is true or not
-	 * @param pc the player count to see if you go into single player of two player
 	 */
 	void runGame();
 
 	/**
 	 * @brief Houses the end state of the game played
-	 * @details This will cout some message about how many ships 
-	 * were sunk on either side and how many shots it took to win
-	 * who won
+	 * @details This will cout some message about how many shots
+	 * were taken, hits, misses, and accuracy and then some stuff about
+	 * saving and showing some highscore stuff
 	 */
 	void endState();
 

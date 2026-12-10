@@ -144,7 +144,6 @@ void Battleship::loadBoard() {
 				}
 			}
 		}
-
 	}
 	loadFile.close();
 }

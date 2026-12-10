@@ -433,20 +433,9 @@ void Player::increaseHits() {
 	return;
 }
 
-void Player::decHits() {
-	hits--;
-	return;
-}
 
 void Player::decCounter() {
 	shotsTakenCounter--;
-	return;
-}
-
-void Player::decMisses() {
-	if (misses > 0) {
-		misses--;
-	}
 	return;
 }
 
@@ -472,7 +461,7 @@ void Player::highScore() {
 	std::cout << std::format("\nSunk the ships in {} shots with {} hits and {} misses\n", getShotsTakenCounter(), getHits(), getMisses());
 	calHS();
 	addHSToFile(); // add the current highscore to the file
-	getHSFromFile();
+	getHSFromFile(); // take all the scores from the file to the vector
 	displayHighScore(); // display the highscores
 	return;
 }

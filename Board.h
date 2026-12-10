@@ -10,10 +10,7 @@ private:
 	std::string boardChar = "";
 	std::string alpha[11] = { "   ", " A ", " B ", " C ", " D ", " E ", " F ", " G ", " H ", " I ", " J " }; /// initalize the row of letters with spaces and an empty space for the top left corrner
 
-	/**
-	 * @brief For the board to move over a column
-	 */
-	void increaseBoardCol();
+	
 
 public:
 	/**
@@ -145,5 +142,8 @@ public:
 	void zeroBoardRC();
 
 	
-
+	/**
+	 * @brief For the board to move over a column
+	 */
+	void increaseBoardCol();
 };
