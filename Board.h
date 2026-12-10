@@ -1,5 +1,6 @@
 #pragma once
 #include "Ship.h" // Includes string, random
+#include "functions.h"
 class Board {
 private:
 	
@@ -58,7 +59,6 @@ public:
 	 */
 	bool getShipOOB() const;
 
-	void setColor(int color);
 
 
 

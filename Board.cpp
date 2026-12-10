@@ -1,7 +1,7 @@
 #include "Board.h" // Includes string
 #include <iostream> // cout and such
 #include <format> // to make cout easier to write 
-#include <windows.h> // for colors! Claude helped me find this, only works on windows 
+
 
 /// Board functions
 
@@ -40,11 +40,6 @@ void Board::drawBoard() {
 		std::cout << std::endl; /// format new line
 	}
 	return;
-}
-
-void Board::setColor(int color) {
-	// again Claude helped me with making this color function
-	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
 

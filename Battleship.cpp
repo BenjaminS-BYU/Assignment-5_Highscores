@@ -66,6 +66,7 @@ void Battleship::askToSeeHS() {
 }
 
 void Battleship::seeHS() {
+	int i = 1;
 	clearScreen();
 	std::ifstream outputFile("shots.txt");
 	if (outputFile.fail()) { /// if we couldn't open, just return
@@ -86,7 +87,15 @@ void Battleship::seeHS() {
 					line.erase(0, 1); // Start at index 0, remove 1 character for the '.'
 				}
 				std::cout << std::endl;
-				std::cout << line << std::endl;
+				setColor(i); std::cout << line << std::endl;
+				i++; // Picks the next color to show
+				if (i > 15) { 
+					i = 1;
+				}
+				else if (i == 7) {
+					i = 8;
+				}
+				setColor(7);
 			}
 			else if (c == '.') {
 				if (!line.empty()) {

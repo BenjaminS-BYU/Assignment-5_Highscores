@@ -1,4 +1,5 @@
 #include "Ship.h" // Includes String
+#include "functions.h"
 /// Ship functions
 
 std::string Ship::getName() const{

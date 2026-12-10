@@ -13,7 +13,7 @@ private:
 	std::string currentCoor = ""; // The coordinate of the hit saved as a string to just show to the user later
 
 	//Ints
-	int numOfShipsFloating = 0; // How many ships the player start
+	int numOfShipsFloating = 0;
 	int shipsPlaced = 0; // how many ships are placed 
 	int shotRow = 0; // the row of the shot
 	int shotCol = 0; // the column of the shot
@@ -104,11 +104,11 @@ public:
 	 * @return the amount of misses
 	 */
 	int getMisses() const;
-	/**
-	* @brief just get how many ships are left in the vector 
-	* @return the number of ships still floating
-	*/
-	int getNumOfShipsFloating() const;
+	///**
+	//* @brief just get how many ships are left in the vector 
+	//* @return the number of ships still floating
+	//*/
+	//int getNumOfShipsFloating() const;
 
 	/**
 	 * @brief Getter for the player name
@@ -148,11 +148,7 @@ public:
 	 */
 	void setIsHit(bool hitStatus);
 
-	/**
-	 * @brief A color setter for text 
-	 * @param color the number value for the color
-	 */
-	void setColor(int color);
+	
 
 	/**
 	 * @brief Setter for name
@@ -167,7 +163,8 @@ public:
 	 * @brief decrement numOfShipsFloating
 	 * @details used to keep track of how many ships are left floating
 	 */
-	void numOfShipsFloatingDown();
+	//void numOfShipsFloatingDown();
+	
 	/**
 	 * @brief Removes a ship at the ship index given
 	 * 0 = Carrier,
@@ -220,17 +217,7 @@ public:
 	void quick();
 
 
-	/**
-	 * @brief Removes a ship at the ship index given
-	 * 0 = Carrier,
-	 * 1 = Battleship,
-	 * 2 = Cruiser,
-	 * 3 = Submarine,
-	 * 4 = Destroyer,
-	 * 
-	 * @param name the string of the ship's name to remove
-	 */
-	void removeShip(std::string name);
+	
 
 	/**
 	 * @brief houses the options for a player's turn
@@ -286,15 +273,11 @@ public:
 
 	/**
 	 * @brief a function to increase hits on a specific ship
-	 * @param c the int given to determine which ship was hit 
-	 (1 on the board means Currier)
+	 * @param c the int given to determine which ship was hit (1 on the board means Currier)
 	 */
 	void hitShip(const int c);
 
-	/**
-	 * @brief Add to the ships sunk counter in Player
-	 */
-	void shipSunkCountUp();
+	
 
 	/**
 	 * @brief increase the total hits by a player

@@ -3,6 +3,7 @@
 #include <format>
 #include <string>
 
+
 bool askToRun()
 {// just ask the user if they want to go again
 	std::string saveGameOrNot = "";
@@ -27,4 +28,9 @@ bool askToRun()
 		}
 	} while (!validInput);
 	return false;
+}
+
+void setColor(int color) {
+	// again Claude helped me with making this color function
+	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }

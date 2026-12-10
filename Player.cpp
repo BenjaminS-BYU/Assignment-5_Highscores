@@ -1,8 +1,7 @@
-#include "Player.h" // Includes: "Board.h"(Includes string), "Ship.h"(Includes string), and <vector> 
+#include "Player.h" // Includes: "Board.h"(Includes string, "functions.h"(Includes <windows.h>)), "Ship.h"(Includes string), and <vector> 
 #include <format> // format my cout
 #include <iostream> // cout and cin 
 #include <fstream> // for files
-#include <windows.h> // for colors! Claude helped me find this, only works on windows 
 
 
 /// Player functions
@@ -26,14 +25,6 @@ void Player::displayBoard() {
 	return;
 }
 
-int Player::getNumOfShipsFloating() const{
-	return numOfShipsFloating;
-}
-
-
-void Player::numOfShipsFloatingDown() {
-	numOfShipsFloating--;
-}
 
 void Player::counterUp() {
 	shotsTakenCounter++;
@@ -44,10 +35,7 @@ const int Player::getShotsTakenCounter() const {
 	return shotsTakenCounter;
 }
 
-void Player::setColor(int color) {
-	// again Claude helped me with making this color function
-	SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
-}
+
 
 
 void Player::getAllShips(std::string c) const {
@@ -77,11 +65,6 @@ void Player::getAllShips(std::string c) const {
 	else {
 		std::cout << "\nNo ships to show\n";
 	}
-	return;
-}
-
-void Player::popShip() {
-	playerShips.pop_back();
 	return;
 }
 
@@ -440,17 +423,9 @@ void Player::placeShipsRandom() {
 		do {
 			ship.setRandomPlacement();
 			ship.setIsFloating(playerBoard.canPlace(ship));
-			if (ship.getIsFloating()) {
-				increaseShipsFloating();
-			}
 		} while (!ship.getIsFloating());
 	}
 return;
-}
-
-void Player::increaseShipsFloating() {
-	numOfShipsFloating++;
-	return;
 }
 
 void Player::highScore() {

@@ -213,3 +213,74 @@ B9 - Hit
 C8 - Miss
 C9 - Hit
 D9 - Hit
+:B-boy
+.Shots  = '18'
+.Hits   = '17'
+.Misses = '1'
+.Score  = '944'
+
+A4 - Miss
+D1 - Hit
+D2 - Hit
+D3 - Hit
+H5 - Hit
+I5 - Hit
+J5 - Hit
+E6 - Hit
+E7 - Hit
+E8 - Hit
+E9 - Hit
+E10 - Hit
+F7 - Hit
+F8 - Hit
+F9 - Hit
+F10 - Hit
+C9 - Hit
+C10 - Hit
+:Benjamin
+.Shots  = '18'
+.Hits   = '17'
+.Misses = '1'
+.Score  = '944'
+
+G6 - Hit
+G7 - Hit
+G8 - Hit
+G9 - Hit
+G10 - Hit
+F1 - Hit
+G1 - Hit
+H7 - Hit
+H8 - Hit
+H9 - Hit
+C6 - Hit
+C7 - Hit
+C8 - Hit
+B4 - Hit
+C4 - Hit
+D4 - Hit
+E4 - Miss
+A4 - Hit
+:Ben
+.Shots  = '17'
+.Hits   = '17'
+.Misses = '0'
+.Score  = '1000'
+
+D1 - Hit
+D2 - Hit
+D3 - Hit
+D4 - Hit
+D5 - Hit
+B4 - Hit
+B5 - Hit
+B6 - Hit
+B7 - Hit
+A7 - Hit
+D9 - Hit
+E9 - Hit
+F9 - Hit
+F3 - Hit
+G3 - Hit
+H3 - Hit
+I3 - Hit
