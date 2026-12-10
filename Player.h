@@ -1,7 +1,6 @@
 #pragma once
-#include "Board.h" // Includes "Ship.h"(Includes string, random)
+#include "Board.h" // Includes "Ship.h"(Includes <string>)
 #include <vector> 
-
 
 /**
  * @brief Player will keep track of a lot of info like shots taken, name and others

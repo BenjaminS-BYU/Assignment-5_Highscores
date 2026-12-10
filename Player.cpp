@@ -2,6 +2,7 @@
 #include <format> // format my cout
 #include <iostream> // cout and cin 
 #include <fstream> // for files
+#include <algorithm> 
 
 
 /// Player functions

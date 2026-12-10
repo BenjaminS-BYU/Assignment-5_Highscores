@@ -1,5 +1,6 @@
 #include "Ship.h" // Includes String
 #include "functions.h"
+#include <random>
 /// Ship functions
 
 std::string Ship::getName() const{
