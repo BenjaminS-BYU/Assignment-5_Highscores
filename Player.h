@@ -169,10 +169,18 @@ public:
 	 */
 	void numOfShipsFloatingDown();
 	/**
-	 * @brief pop_back the vector of ships
-	 * @details similar to numOfShipsFloatingDown(), might refactor to combined these later
+	 * @brief Removes a ship at the ship index given
+	 * 0 = Carrier,
+	 * 1 = Battleship,
+	 * 2 = Cruiser,
+	 * 3 = Submarine,
+	 * 4 = Destroyer,
+	 *
+	 * @param name the string of the ship's name to remove
 	 */
-	void popShip();
+	void removeShip(std::string name);
+
+
 
 
 	/**

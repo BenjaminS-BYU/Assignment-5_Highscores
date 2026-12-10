@@ -51,7 +51,7 @@ void Player::setColor(int color) {
 
 
 void Player::getAllShips(std::string c) const {
-	if (getNumOfShipsFloating() > 0) { // if the number of ships is greater than 0
+	if (getPlayerShipsSize() > 0) { // if the number of ships is greater than 0
 		if (c == "name") { // if you just want the names
 			std::cout << "\nShips Left " << playerShips.size() << ": ";
 		}
@@ -409,7 +409,7 @@ void Player::hitShip(const int c) {
 				std::cout << "\x1B[2J\x1B[H"; 
 				std::cout << "\n" << ship.getName() << " Has sunk in " << ship.getHitToSink() + 1 << " shots!\n";
 				ship.setIsFloating(false); // Sink the ship
-				numOfShipsFloatingDown(); // once ship is sunk, decrease the 
+				//numOfShipsFloatingDown(); // once ship is sunk, decrease the 
 				removeShip(ship.getName());// Take it out of player ships vector 
 				getAllShips("name");
 			}
@@ -418,10 +418,6 @@ void Player::hitShip(const int c) {
 	return;
 }
 
-void Player::shipSunkCountUp() {
-	shipsSunk++;
-	return;
-}
 
 
 size_t Player::getPlayerShipsSize() const {

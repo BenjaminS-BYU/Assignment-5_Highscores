@@ -5,11 +5,11 @@
 
 void Battleship::runGame() {
 	player1.quick();
-	if (player1.getNumOfShipsFloating() == 5) {
+	if (player1.getPlayerShipsSize() == 5) {
 		clearScreen(); // Moves the console log up so the screen looks nice
 		emptyBoard.makeEmptyBoard(" . "); // make the empty board to show shots taken
 		player1.getAllShips();
-		while (player1.getNumOfShipsFloating() > 0) { // as long as the player has ships floating
+		while (player1.getPlayerShipsSize() > 0) { // as long as the player has ships floating
 			emptyBoard.drawBoard(); // show the empty board for shooting
 			std::cout << format("\nCurrently Playing: {}\n", player1.getName());
 			player1.turn(); // have the player shoot
@@ -32,11 +32,11 @@ void Battleship::endState() {
 		// I assert this wont happen because there isn't a way to get out of shooting till ships are gone
 		player1.getAllShips(); // show how many ships are left
 	}
-	if (player1.saveGameAsk()) { // ask if the user wants to save the shots taken
+	if (player1.saveGameAsk()) { // ask if the user wants to save the game
 		player1.highScore();
 		player1.saveShots();
+		saveBoard(); // after everything, save the board that was used to show shots
 	}
-	saveBoard(); // after everything, save the board that was used to show shots
 	std::string i = "";
 	std::cout << "\nPress enter to see the leader board...\n";
 	std::getline(std::cin, i);
