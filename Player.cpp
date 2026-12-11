@@ -433,7 +433,6 @@ void Player::highScore() {
 	calHS();
 	addHSToFile(); // add the current highscore to the file
 	getHSFromFile(); // take all the scores from the file to the vector
-	displayHighScore(); // display the highscores
 	return;
 }
 

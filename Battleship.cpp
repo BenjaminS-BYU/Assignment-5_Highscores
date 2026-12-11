@@ -27,6 +27,7 @@ void Battleship::endState() {
 	emptyBoard.drawBoard();
 	if (player1.getPlayerShipsSize() == 0) { // if there are no ships
 		std::cout << "\nYou have Sunk all the ships!\n";
+		player1.displayHighScore(); // display the highscores
 	}
 	else {
 		// I assert this wont happen because there isn't a way to get out of shooting till ships are gone
