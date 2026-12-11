@@ -37,6 +37,10 @@ void Battleship::endState() {
 		player1.saveShots();
 		saveBoard(); // after everything, save the board that was used to show shots
 	}
+	else {
+		player1.getHSFromFile(); // take all the scores from the file to the vector
+		player1.displayHighScore(); // display the highscores
+	}
 	std::string i = "";
 	std::cout << "\nPress enter to see the leader board...\n";
 	std::getline(std::cin, i);

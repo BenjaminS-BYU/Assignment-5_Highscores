@@ -1,26 +1,3 @@
-:Benjamin
-.Shots  = '17'
-.Hits   = '17'
-.Misses = '0'
-.Score  = '1000'
-
-C6 - Hit
-C7 - Hit
-D2 - Hit
-D3 - Hit
-D4 - Hit
-D5 - Hit
-D6 - Hit
-D9 - Hit
-E9 - Hit
-F9 - Hit
-H7 - Hit
-H8 - Hit
-H9 - Hit
-H10 - Hit
-J7 - Hit
-J8 - Hit
-J9 - Hit
 :Kailey
 .Shots  = '18'
 .Hits   = '17'
@@ -76,29 +53,6 @@ H2 - Miss
 H3 - Miss
 I10 - Miss
 I9 - Hit
-:Benjamin
-.Shots  = '17'
-.Hits   = '17'
-.Misses = '0'
-.Score  = '1000'
-
-I1 - Hit
-I2 - Hit
-G2 - Hit
-A2 - Hit
-D2 - Hit
-G3 - Hit
-G4 - Hit
-G5 - Hit
-D3 - Hit
-D4 - Hit
-A3 - Hit
-A4 - Hit
-A5 - Hit
-A6 - Hit
-D6 - Hit
-E6 - Hit
-F6 - Hit
 :Ben
 .Shots  = '22'
 .Hits   = '17'
@@ -261,29 +215,6 @@ C4 - Hit
 D4 - Hit
 E4 - Miss
 A4 - Hit
-:Ben
-.Shots  = '17'
-.Hits   = '17'
-.Misses = '0'
-.Score  = '1000'
-
-D1 - Hit
-D2 - Hit
-D3 - Hit
-D4 - Hit
-D5 - Hit
-B4 - Hit
-B5 - Hit
-B6 - Hit
-B7 - Hit
-A7 - Hit
-D9 - Hit
-E9 - Hit
-F9 - Hit
-F3 - Hit
-G3 - Hit
-H3 - Hit
-I3 - Hit
 :Benjamin
 .Shots  = '26'
 .Hits   = '17'
@@ -314,29 +245,5 @@ C7 - Hit
 D7 - Hit
 H5 - Miss
 H4 - Miss
-I4 - Hit
-I5 - Hit
-:Benji
-.Shots  = '18'
-.Hits   = '17'
-.Misses = '1'
-.Score  = '944'
-
-A1 - Miss
-C3 - Hit
-C4 - Hit
-C5 - Hit
-D2 - Hit
-D3 - Hit
-D4 - Hit
-B7 - Hit
-D7 - Hit
-C7 - Hit
-E7 - Hit
-G2 - Hit
-G3 - Hit
-I1 - Hit
-I2 - Hit
-I3 - Hit
 I4 - Hit
 I5 - Hit
