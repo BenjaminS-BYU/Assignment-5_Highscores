@@ -441,8 +441,7 @@ void Player::calHS() {
 	if (shotsTakenCounter == 0) {
 		return;
 	}
-	currentHighScore = ((hits * 1000) / shotsTakenCounter); // 17 hits * 1000 = 17000/17 = 1000 = 100% accuracy do this to avoid decimals 
-	// 17*1000 = 17000/83 = 204 accuracy, worst
+	currentHighScore = ((hits * 2500) / shotsTakenCounter);
 	return;
 }
 
